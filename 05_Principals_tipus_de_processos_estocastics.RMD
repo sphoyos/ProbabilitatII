@@ -26,7 +26,7 @@ $$
 
 
 :::{.definition}
-**Cadena de Markov**
+**Cadena de Markov Discreta**
 
 Si un  procés estocàstic DTDV, és a dir discret amb el temps i amb un nombre finit d'estats compleix la propietat de Markov es una cadena de Markov
 
@@ -117,7 +117,7 @@ El procés  $X_n$ que determina el temps que farà cadascun dels 30 dies de vaca
 
 Aquestes probabilitats condicionals on independents del dia que les mesurem. 
 
-```{r graf-clima, echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Exemple de cadena de Markov del clima al poble",out.width="100%"}
+```{r , echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Exemple de cadena de Markov del clima al poble",out.width="100%"}
 source("Rcode/Markov1.r")
 ```
 A continuació es mostren les probabilitats en forma de matriu de transició. 
@@ -302,7 +302,7 @@ $$\lim_{n \to \infty} P^n = \begin{pmatrix} 2/3 & 1/3 \\ 2/3 & 1/3 \end{pmatrix}
 
 El procés gaudeix a més d'una interessant propietat. Si la distribució inicial és:
 
-$$\pi_0 = \begin{pmatrix} p_0 & 1 - p_0 \end{pmatrix}$$
+$$\pi_0 = \begin{pmatrix} p_0 ,& 1 - p_0 \end{pmatrix}$$
 
 aplicant la propietat de multiplicació per la matriu límit, podem obtenir la distribució límit de l'espai d'estats:
 
@@ -321,13 +321,13 @@ Si en general
 
 
 $$
-\lim_n p_{ij}(n)=\pi_j^(e), \quad \forall i.
+\lim_n p_{ij}(n)=\pi_j^{(e)}, \quad \forall i.
 $$
 la consequència és que 
 
 
 $$
-\lim_n \boldsymbol{\pi_j^{(n)}} =\sum_i  \pi_j^(e) \pi_i=\pi_j^(e), \quad \forall j
+\lim_n \boldsymbol{\pi_j^{(n)}} =\sum_i  \pi_j^{(e)} \pi_i=\pi_j^{(e)}, \quad \forall j
 $$
 Així la distribució sobre l'espai d'estats ten a una distribució fixa independent de la distribució inicial $\boldsymbol{\pi}$  Es diu que la cadena ha arribat a l'equilibri o a una situació estables- La distribució $\boldsymbol{\pi^{(e)}}$ rep el nom de *distribució d'equilibri o estacionaria*
 
@@ -372,7 +372,7 @@ $$
 ---
 
 
-### Classificació dels estats i comunnicacions d'una cadena de Markov
+### Classificació dels estats i comunicacions d'una cadena de Markov
 
 
 Les cadenes de Markov es poden classificar segons els diferents tipus de matrius de transició que te interès per qué permet entendre el paper que juga cadascun dels possibles estats del procés i de l'altra per qué alguns tipus de matriu admeten un límit quan $n$ tendeix a $\infty$. 
@@ -401,7 +401,7 @@ Els estats $i$ i $j$ són **estats comunicats** si existèix un camí de $i$ a $
 
 :::{.definition}
 
-Definim una **classe d'estats o de comunicació** es un subconjunt de estats del que cada parell d'estats (considerant el mateix estat) estan comunicats. La coumicació es una relació d'equivalència  que indueix una partició en l'espai d'estats.
+Definim una **classe d'estats o de comunicació** es un subconjunt de estats del que cada parell d'estats (considerant el mateix estat) estan comunicats. La comuncació es una relació d'equivalència  que indueix una partició en l'espai d'estats.
 
 :::
 
@@ -433,7 +433,7 @@ $$
 
 :::{.definition}
 
- Un estat $i$ que no és transitori s'anomena **estat recurrent**. En un estat recurrent la probabilitat de (eventualment) regresar a $i$ es u  es a dir $P(X_n=s_i \mid X_0=s_i)=1$ per algú $n\geq 1$
+ Un estat $i$ que no és transitori s'anomena **estat recurrent**. En un estat recurrent la probabilitat de (eventualment) regresar a $i$ es $1$,és a dir $P(X_n=s_i \mid X_0=s_i)=1$ per algú $n\geq 1$
 
 :::
 
@@ -445,7 +445,7 @@ $$
 
 :::{.example}
 
-Sigui una cadena de Markov amb els estats 0,1,2,3,4 Tenim la matriu de transició
+Sigui una cadena de Markov amb els estats $0,1,2,3,4$. Tenim la matriu de transició
 
 
 
@@ -551,7 +551,7 @@ Tenim que:
 :::{.definition}
 
 
-Una **classe** A s'anomena **tancada** si quan es comença en qualsevol estat d'A sempre ens quedem a A. ÉEs a dir 
+Una **classe** d'estat $A$ s'anomena **tancada** si quan es comença en qualsevol estat d'A sempre ens quedem a A. És a dir 
 
 $$
 Si \quad y \in A \quad llavors \quad P(A|y)=1
@@ -569,7 +569,7 @@ $$
 
 :::{.definition}
 
-Direm que l'estat $i$ és **periòdic** amb període $k>1$ si $k$ és l'enter més petit tal que la longitud de qualsevol camí de $i \leftarrow i$ es múltiple de k. 
+Direm que l'estat $i$ és **periòdic** amb període $k>1$ si $k$ és el sencer més petit tal que la longitud de qualsevol camí de $i \leftarrow i$ es múltiple de k. 
 
 Dit d'una altra manera
 
@@ -580,7 +580,7 @@ $\text{k=màxim comú divisor  } \{n\mid p_{i,i}^{(n)}>0\} \text{ i } k>1$
 
 :::{.definition}
 
-Un estat que no és periòdic s'anomena **aperiòdic**. Ës aquell estat $i$ per al que existeix un enter positiu $r$ tal que $p_{i,i}^r>0$ i $p_{i,i}^{r+1}>0$ 
+Un estat que no és periòdic s'anomena **aperiòdic**. Ës aquell estat $i$ per al que existeix un sencer positiu $r$ tal que $p_{i,i}^r>0$ i $p_{i,i}^{r+1}>0$ 
 
 :::
 
@@ -1033,7 +1033,7 @@ La cadena de Markov es ergòdica ja que es  aperiòdica al ser tots els $p_{ii}>
 ## Passeig o Caminades aleatòries.
 
 
-Imagineu un caminant que es mou  al atzar cap a la dreta o cap a l'esquerra. Suposem que el caminant llança una moneda amb una probabilitat p d'obtenir una cara. Si surt cara va cap a dreta (amb probabilitat $p$) i si surt creu va cap a l'esquerra (amb probabilitat $q=1-p$). Estarem interessats en conèixer quina es la situació $S_n$ després de n passos del caminant que direm que esta seguint un passeig o caminada aleatòria.
+Imagineu un caminant que es mou  a l'atzar cap a la dreta o cap a l'esquerra. Suposem que el caminant llança una moneda amb una probabilitat p d'obtenir una cara. Si surt cara va cap a dreta (amb probabilitat $p$) i si surt creu va cap a l'esquerra (amb probabilitat $q=1-p$). Estarem interessats en conèixer quina es la situació $S_n$ després de n passos del caminant que direm que esta seguint un passeig o caminada aleatòria.
 
 
 :::{.definition}
@@ -1053,7 +1053,7 @@ $$
 <!-- Si en $n$ desplaçcaments $k$ d'ells han estat cap a la dreta i per tant $n-k$ cap a l'esquerra, la posició final del caminant serà $S_n=k-(n-k)= 2k-n$ -->
 
 
-:::{.Proposition}
+:::{.proposition}
 
 Si suposem que $P(S_0=0)=1$, la funció de probabilitat de $S_n$  de terminar en la posició k  és:
 
@@ -1065,14 +1065,15 @@ $$
 
 **Demostració**
 
-Si definim $X_j=\frac{1}{2}(Y_j+1) \text{ per } j \in \mathbb{N}$ , $X_j$ es una variable aleatòria amb distribució Bernoulli amb  una probabilitat d'èxit de p i $\{X_1,X_2,\dots\}$ és una succesció de variables aleatòries independents i identicament distribuïdes  que en termes del caminant indicant si el pas j-èsim ha estat a la dreta.  
+Si definim $X_j=\frac{1}{2}(Y_j+1) \text{ per } j \in \mathbb{N}$ , $X_j$ es una variable aleatòria amb distribució Bernoulli amb  una probabilitat d'èxit de p i $\{X_1,X_2,\dots\}$ és una succesió de variables aleatòries independents i identicament distribuïdes  que en termes del caminant indicant si el pas j-èsim ha estat a la dreta.  
 
 Llavors $Y_j=2X_j-1$  i directament de la transformació de una distribució Bernoulli $E[Y_j]=2p-1$  y $Var(Y_j)=4p(1-p)$
 
 
 Si definim $Z_n=\sum_{j=1}^n X_j \text{ per }  n \in \mathbb{N}$ té una distribució $Bi(n,p)$. $Z_n$ és el nombre de passos a la dreta dins dels n primers passos. 
 
-com hem suposat que $P(S_0=0)=1$ llavors podem expressar $S_n=2Z_n-n$ i com els valors de $Z_n$ per definició són $0,\dots,n$  llavors els valors de $S_n$ són $k \in \{-n, -n+2,\dots,n-2,n \}$ i $P(S_n=k)=P(Z_n=(n+k)/2$
+com hem suposat que $P(S_0=0)=1$ llavors podem expressar $S_n=2Z_n-n$ i com els valors de $Z_n$ per definició són $0,\dots,n$  llavors els valors de $S_n$ són $k \in \{-n, -n+2,\dots,n-2,n \}$ i $P(S_n=k)=P(Z_n=(n+k)/2)$
+
 Així 
 
  $$
@@ -1095,7 +1096,7 @@ $$
 
 :::{.example}
 
-Suposem que p=1/2 . En aquest cas es diu que $S_n$ es una **caminata aleatòria simple simètrica**. En aquest cas  el vector aleatori $\textbf{Y}^n=\{Y_1\dots,Y_n\}$ es distribueix uniformement en $\Omega=\{-1,1\}^n$  Axi el nombre de combinacions serà $2^n$ que sera el número de camins diferents. 
+Suposem que p=1/2 . En aquest cas es diu que $S_n$ es una **caminada aleatòria simple simètrica**. En aquest cas  el vector aleatori $\textbf{Y}^n=\{Y_1\dots,Y_n\}$ es distribueix uniformement en $\Omega=\{-1,1\}^n$  Axi el nombre de combinacions serà $2^n$ que sera el nombre de camins diferents. 
 
 I seguint l'equació  \@ref(eq:prwalk) la probabilitat de $S_n$ és:
 
@@ -1122,7 +1123,7 @@ S <- c(0, cumsum(passos))
 vfin<-S[N+1]
 pvfin<- choose(N,(N+vfin)/2) *(1/(2^N))
 ```
-En la taula i la gràfica  gràfica és mostra una caminata aleatòria de longitut **$n=`r N`$** on el valor final es **$S_{`r N`}=`r vfin`$** i la probabilitat d'obtenir aquest valor és **$P(S_{`r N`}=`r vfin`)=`r pvfin`$**
+En la taula i la gràfica  és mostra una caminata aleatòria de longitut **$n=`r N`$** on el valor final es **$S_{`r N`}=`r vfin`$** i la probabilitat d'obtenir aquest valor és **$P(S_{`r N`}=`r vfin`)=`r pvfin`$**
 
 
 
