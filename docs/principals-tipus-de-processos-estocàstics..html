@@ -531,8 +531,8 @@ amb la condició adicional de <span class="math inline">\(\sum_i \pi_i^{(e)}=1\)
 <p>La representació de la cadena de Markov és la següent:</p>
 <!-- ```{r echo=FALSE, message=FALSE, warning=FALSE ,fig.align='center',fig.width=5,fig.height=1.2,out.width="70%", fig.cap="Representació cadena de Markov", code=readLines("Rcode/cadenaestats.r")} -->
 <!-- ``` -->
-<div id="htmlwidget-ed97937fc5a1fd73691c" style="width:70%;height:150px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-ed97937fc5a1fd73691c">{"x":{"diagram":"\ndigraph Markov {\n\ngraph [\n  layout = neato,\n  overlap = false\n]\n\nnode [\n  shape = circle,\n  fixedsize = true,\n  width = 0.6,\n  fontsize = 14\n]\n\nedge [\n  fontsize = 12\n]\n\n# 1. Definim els nodes amb posicions fixes (X, Y!)\n0 [pos = \"0,0!\"]\n1 [pos = \"2,0!\"]\n2 [pos = \"4,0!\"]\n3 [pos = \"6,0!\"]\n4 [pos = \"8,0!\"]\n\n# 2. Bucles\n0 -> 0 [label = \"1\", tailport = \"w\", headport = \"nw\"]\n4 -> 4 [label = \"1\", tailport = \"e\", headport = \"ne\"]\n\n# 3. Transicions cap a la dreta (p) per dalt\n1 -> 2 [label = \"p\", constraint = false]\n2 -> 3 [label = \"p\", constraint = false]\n3 -> 4 [label = \"p\", constraint = false]\n\n# 4. Transicions cap a l\"esquerra (1-p) per baix\n1 -> 0 [label = \"1-p\", constraint = false]\n2 -> 1 [label = \"1-p\", constraint = false]\n3 -> 2 [label = \"1-p\", constraint = false]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-aab856462fe0e136a77e" style="width:70%;height:150px;" class="grViz html-widget"></div>
+<script type="application/json" data-for="htmlwidget-aab856462fe0e136a77e">{"x":{"diagram":"\ndigraph Markov {\n\ngraph [\n  layout = neato,\n  overlap = false\n]\n\nnode [\n  shape = circle,\n  fixedsize = true,\n  width = 0.6,\n  fontsize = 14\n]\n\nedge [\n  fontsize = 12\n]\n\n# 1. Definim els nodes amb posicions fixes (X, Y!)\n0 [pos = \"0,0!\"]\n1 [pos = \"2,0!\"]\n2 [pos = \"4,0!\"]\n3 [pos = \"6,0!\"]\n4 [pos = \"8,0!\"]\n\n# 2. Bucles\n0 -> 0 [label = \"1\", tailport = \"w\", headport = \"nw\"]\n4 -> 4 [label = \"1\", tailport = \"e\", headport = \"ne\"]\n\n# 3. Transicions cap a la dreta (p) per dalt\n1 -> 2 [label = \"p\", constraint = false]\n2 -> 3 [label = \"p\", constraint = false]\n3 -> 4 [label = \"p\", constraint = false]\n\n# 4. Transicions cap a l\"esquerra (1-p) per baix\n1 -> 0 [label = \"1-p\", constraint = false]\n2 -> 1 [label = \"1-p\", constraint = false]\n3 -> 2 [label = \"1-p\", constraint = false]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Tenim que:</p>
 <ul>
 <li><p>Els estats <strong>0</strong> i <strong>4</strong> són <strong>absorbents</strong>.</p></li>
@@ -571,8 +571,8 @@ Si \quad y \in A \quad llavors \quad P(X_{n+1}\in A |X_n \in A)=1
 P_1=\begin{pmatrix}0&amp;1&amp;0\\ 0&amp;0&amp;1\\ 1&amp;0&amp;0\end{pmatrix}
 \]</span></p>
 <p><br><br></p>
-<div id="htmlwidget-168e970060f0d332feef" style="width:70%;height:140px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-168e970060f0d332feef">{"x":{"diagram":"\ndigraph Markov1 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 11]\n\n  1 [pos = \"0,0!\"]\n  2 [pos = \"2,0!\"]\n  3 [pos = \"4,0!\"]\n\n  1 -> 2 [label = \"1\"]\n  2 -> 3 [label = \"1\"]\n  3 -> 1 [label = \"1\", tailport = \"s\", headport = \"s\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-9d0b8b30c615dcc75a12" style="width:70%;height:140px;" class="grViz html-widget"></div>
+<script type="application/json" data-for="htmlwidget-9d0b8b30c615dcc75a12">{"x":{"diagram":"\ndigraph Markov1 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 11]\n\n  1 [pos = \"0,0!\"]\n  2 [pos = \"2,0!\"]\n  3 [pos = \"4,0!\"]\n\n  1 -> 2 [label = \"1\"]\n  2 -> 3 [label = \"1\"]\n  3 -> 1 [label = \"1\", tailport = \"s\", headport = \"s\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p><span class="math display">\[
 \{n \mid p_{i,i}^{(n)}&gt;0\} = \{3,6,9,12,\dots\}
 \]</span>
@@ -591,8 +591,8 @@ P_2 = \begin{pmatrix}
 \end{pmatrix}
 \]</span></p>
 <p><br><br></p>
-<div id="htmlwidget-f0c5de542c78ea30ae5b" style="width:70%;height:220px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-f0c5de542c78ea30ae5b">{"x":{"diagram":"\ndigraph Markov2 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 10]\n\n  1 [pos = \"0,1!\"]\n  2 [pos = \"2,1!\"]\n  3 [pos = \"4,1!\"]\n  4 [pos = \"3,-0.5!\"]\n  5 [pos = \"1,-0.5!\"]\n\n  1 -> 1 [label = \"0.4\", tailport = \"nw\", headport = \"sw\"]\n  1 -> 2 [label = \"0.6\"]\n  2 -> 1 [label = \"0.5\"]\n  2 -> 2 [label = \"0.5\", tailport = \"ne\", headport = \"se\"]\n\n  3 -> 4 [label = \"0.7\"]\n  4 -> 3 [label = \"0.5\"]\n  3 -> 3 [label = \"0.3\", tailport = \"ne\", headport = \"se\"]\n  4 -> 4 [label = \"0.4\", tailport = \"se\", headport = \"sw\"]\n  4 -> 5 [label = \"0.1\"]\n\n  5 -> 4 [label = \"0.8\"]\n  5 -> 5 [label = \"0.2\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-55f90a1580076d5f9112" style="width:70%;height:220px;" class="grViz html-widget"></div>
+<script type="application/json" data-for="htmlwidget-55f90a1580076d5f9112">{"x":{"diagram":"\ndigraph Markov2 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 10]\n\n  1 [pos = \"0,1!\"]\n  2 [pos = \"2,1!\"]\n  3 [pos = \"4,1!\"]\n  4 [pos = \"3,-0.5!\"]\n  5 [pos = \"1,-0.5!\"]\n\n  1 -> 1 [label = \"0.4\", tailport = \"nw\", headport = \"sw\"]\n  1 -> 2 [label = \"0.6\"]\n  2 -> 1 [label = \"0.5\"]\n  2 -> 2 [label = \"0.5\", tailport = \"ne\", headport = \"se\"]\n\n  3 -> 4 [label = \"0.7\"]\n  4 -> 3 [label = \"0.5\"]\n  3 -> 3 [label = \"0.3\", tailport = \"ne\", headport = \"se\"]\n  4 -> 4 [label = \"0.4\", tailport = \"se\", headport = \"sw\"]\n  4 -> 5 [label = \"0.1\"]\n\n  5 -> 4 [label = \"0.8\"]\n  5 -> 5 [label = \"0.2\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p><br><br></p>
 <p>Fixem-nos que <span class="math inline">\(p_{i,i}&gt;0\)</span> per tot <span class="math inline">\(i\)</span> i per tant tots els estats són aperiòdics.</p>
 <hr />
@@ -608,15 +608,15 @@ P_{3}=\begin{pmatrix}
 \end{pmatrix}
 \]</span></p>
 <p><br><br></p>
-<div id="htmlwidget-e57cc8607ea285f33fde" style="width:70%;height:140px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-e57cc8607ea285f33fde">{"x":{"diagram":"\ndigraph Markov3 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 11]\n\n  0 [pos = \"0,0!\"]\n  1 [pos = \"2,0!\"]\n  2 [pos = \"4,0!\"]\n  3 [pos = \"6,0!\"]\n  4 [pos = \"8,0!\"]\n\n  0 -> 0 [label = \"1\", tailport = \"w\", headport = \"nw\"]\n  4 -> 4 [label = \"1\", tailport = \"e\", headport = \"ne\"]\n\n  1 -> 2 [label = \"p\"]\n  2 -> 3 [label = \"p\"]\n  3 -> 4 [label = \"p\"]\n\n  1 -> 0 [label = \"1-p\"]\n  2 -> 1 [label = \"1-p\"]\n  3 -> 2 [label = \"1-p\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-29a8f40f1f7bf2035de0" style="width:70%;height:140px;" class="grViz html-widget"></div>
+<script type="application/json" data-for="htmlwidget-29a8f40f1f7bf2035de0">{"x":{"diagram":"\ndigraph Markov3 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 11]\n\n  0 [pos = \"0,0!\"]\n  1 [pos = \"2,0!\"]\n  2 [pos = \"4,0!\"]\n  3 [pos = \"6,0!\"]\n  4 [pos = \"8,0!\"]\n\n  0 -> 0 [label = \"1\", tailport = \"w\", headport = \"nw\"]\n  4 -> 4 [label = \"1\", tailport = \"e\", headport = \"ne\"]\n\n  1 -> 2 [label = \"p\"]\n  2 -> 3 [label = \"p\"]\n  3 -> 4 [label = \"p\"]\n\n  1 -> 0 [label = \"1-p\"]\n  2 -> 1 [label = \"1-p\"]\n  3 -> 2 [label = \"1-p\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p><br><br></p>
 <p>Quan <span class="math inline">\(i=1,2,3\)</span> llavors <span class="math display">\[\{n \mid p_{i,i}^{(n)}&gt;0\} = \{2,4,6,8,\dots\}\]</span> i per tant els estats 1, 2, 3 són periòdics amb període <span class="math inline">\(k=2\)</span>.</p>
 <hr />
 <hr />
 <p><strong>Quarta cadena</strong></p>
-<div id="htmlwidget-911878549535907d1101" style="width:70%;height:180px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-911878549535907d1101">{"x":{"diagram":"\ndigraph Markov4 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n\n  7 [pos = \"0,0!\"]\n  8 [pos = \"1.5,0.8!\"]\n  9 [pos = \"3.5,0.8!\"]\n  1 [pos = \"5,0!\"]\n  2 [pos = \"6.5,0.8!\"]\n  3 [pos = \"8.5,0!\"]\n  4 [pos = \"6.5,-0.8!\"]\n  5 [pos = \"3.5,-0.8!\"]\n  6 [pos = \"1.5,-0.8!\"]\n\n  7 -> 8; 8 -> 9; 9 -> 1;\n  1 -> 2; 2 -> 3; 3 -> 4; 4 -> 1;\n  1 -> 5; 5 -> 6; 6 -> 7;\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-d9660c8e7430210c54f8" style="width:70%;height:180px;" class="grViz html-widget"></div>
+<script type="application/json" data-for="htmlwidget-d9660c8e7430210c54f8">{"x":{"diagram":"\ndigraph Markov4 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n\n  7 [pos = \"0,0!\"]\n  8 [pos = \"1.5,0.8!\"]\n  9 [pos = \"3.5,0.8!\"]\n  1 [pos = \"5,0!\"]\n  2 [pos = \"6.5,0.8!\"]\n  3 [pos = \"8.5,0!\"]\n  4 [pos = \"6.5,-0.8!\"]\n  5 [pos = \"3.5,-0.8!\"]\n  6 [pos = \"1.5,-0.8!\"]\n\n  7 -> 8; 8 -> 9; 9 -> 1;\n  1 -> 2; 2 -> 3; 3 -> 4; 4 -> 1;\n  1 -> 5; 5 -> 6; 6 -> 7;\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p><br><br></p>
 <p><span class="math display">\[\{n \mid p_{i,i}^{(n)}&gt;0\} = \{4,6,8,10\dots\}\]</span> amb perìode 2</p>
 <hr />
@@ -632,8 +632,8 @@ P_{5}=
 \end{pmatrix}
 \]</span></p>
 <p><br><br></p>
-<div id="htmlwidget-a0d44a3d9d39b98616e4" style="width:70%;height:180px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-a0d44a3d9d39b98616e4">{"x":{"diagram":"\ndigraph Markov5 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 11]\n\n  1 [pos = \"0,1!\"]\n  2 [pos = \"2,1!\"]\n  3 [pos = \"4,1!\"]\n  4 [pos = \"2,-0.5!\"]\n\n  1 -> 2 [label = \"1\"]\n  2 -> 3 [label = \"1\"]\n  3 -> 4 [label = \"1\"]\n  4 -> 1 [label = \"1/2\"]\n  4 -> 2 [label = \"1/2\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-9f17fcb06bd9a40afc92" style="width:70%;height:180px;" class="grViz html-widget"></div>
+<script type="application/json" data-for="htmlwidget-9f17fcb06bd9a40afc92">{"x":{"diagram":"\ndigraph Markov5 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 11]\n\n  1 [pos = \"0,1!\"]\n  2 [pos = \"2,1!\"]\n  3 [pos = \"4,1!\"]\n  4 [pos = \"2,-0.5!\"]\n\n  1 -> 2 [label = \"1\"]\n  2 -> 3 [label = \"1\"]\n  3 -> 4 [label = \"1\"]\n  4 -> 1 [label = \"1/2\"]\n  4 -> 2 [label = \"1/2\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p><span class="math display">\[
 \{n \mid p_{1,1}^{(n)}&gt;0\} = \{4,7,8,10,\dots\} \quad \text{amb període 1.}
 \]</span></p>
@@ -656,8 +656,8 @@ P_{5}=
 9 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 1
 \end{array}\]</span></p>
 <p>la representació gràfica de la cadena de Markov es</p>
-<div id="htmlwidget-7313ca9f4d15dadf06b9" style="width:70%;height:300px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-7313ca9f4d15dadf06b9">{"x":{"diagram":"\ndigraph Markov11 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 10]\n\n  1 [pos = \"0,2!\"]\n  2 [pos = \"0,0!\"]\n  3 [pos = \"2,2!\"]\n  4 [pos = \"1,3.2!\"]\n  5 [pos = \"2,0!\"]\n  6 [pos = \"1,-1.2!\"]\n  7 [pos = \"5,-0.8!\"]\n  8 [pos = \"4,0!\"]\n  9 [pos = \"4,2!\"]\n\n  1 -> 4 [label = \"0.4\"]\n  1 -> 3 [label = \"0.6\"]\n  2 -> 4 [label = \"0.4\"]\n  2 -> 3 [label = \"0.6\"]\n  3 -> 5 [label = \"0.6\"]\n  3 -> 6 [label = \"0.2\"]\n  3 -> 9 [label = \"0.2\"]\n  4 -> 5 [label = \"0.6\"]\n  4 -> 6 [label = \"0.4\"]\n  5 -> 1 [label = \"0.6\"]\n  5 -> 2 [label = \"0.3\"]\n  5 -> 8 [label = \"0.1\"]\n  6 -> 1 [label = \"0.6\"]\n  6 -> 2 [label = \"0.4\"]\n\n  7 -> 7 [label = \"0.7\", tailport = \"se\", headport = \"ne\"]\n  7 -> 8 [label = \"0.3\"]\n  8 -> 7 [label = \"1\"]\n\n  9 -> 9 [label = \"1\", tailport = \"ne\", headport = \"se\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-3ed6c2900dbf898ef2ca" style="width:70%;height:300px;" class="grViz html-widget"></div>
+<script type="application/json" data-for="htmlwidget-3ed6c2900dbf898ef2ca">{"x":{"diagram":"\ndigraph Markov11 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 10]\n\n  1 [pos = \"0,2!\"]\n  2 [pos = \"0,0!\"]\n  3 [pos = \"2,2!\"]\n  4 [pos = \"1,3.2!\"]\n  5 [pos = \"2,0!\"]\n  6 [pos = \"1,-1.2!\"]\n  7 [pos = \"5,-0.8!\"]\n  8 [pos = \"4,0!\"]\n  9 [pos = \"4,2!\"]\n\n  1 -> 4 [label = \"0.4\"]\n  1 -> 3 [label = \"0.6\"]\n  2 -> 4 [label = \"0.4\"]\n  2 -> 3 [label = \"0.6\"]\n  3 -> 5 [label = \"0.6\"]\n  3 -> 6 [label = \"0.2\"]\n  3 -> 9 [label = \"0.2\"]\n  4 -> 5 [label = \"0.6\"]\n  4 -> 6 [label = \"0.4\"]\n  5 -> 1 [label = \"0.6\"]\n  5 -> 2 [label = \"0.3\"]\n  5 -> 8 [label = \"0.1\"]\n  6 -> 1 [label = \"0.6\"]\n  6 -> 2 [label = \"0.4\"]\n\n  7 -> 7 [label = \"0.7\", tailport = \"se\", headport = \"ne\"]\n  7 -> 8 [label = \"0.3\"]\n  8 -> 7 [label = \"1\"]\n\n  9 -> 9 [label = \"1\", tailport = \"ne\", headport = \"se\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>Veiem doncs que tenim 3 classes:</p>
 <ul>
 <li>Classe 1 formada pels estats <span class="math inline">\(\{1,2,\dots, 6\}\)</span>. És transitòria.</li>
@@ -670,8 +670,8 @@ P_{5}=
 <p>Considerem la següent matriu de transició</p>
 <p><span class="math display">\[P_7 = \begin{pmatrix} 0.5 &amp; 0.5 &amp; 0 \\ 0 &amp; 0.3 &amp; 0.7 \\ 0.8 &amp; 0 &amp; 0.2 \end{pmatrix}\]</span>
 On la seva reprentació gràfica es</p>
-<div id="htmlwidget-cd2dbfc686764c46ec40" style="width:100%;height:180px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-cd2dbfc686764c46ec40">{"x":{"diagram":"\ndigraph MarkovP3 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 11]\n\n  # Posicions dels nodes en un triangle\n  1 [pos = \"0,0!\"]\n  2 [pos = \"2,1.5!\"]\n  3 [pos = \"4,0!\"]\n\n  # Bucles (transicions a un mateix)\n  1 -> 1 [label = \"0.5\", tailport = \"w\", headport = \"nw\"]\n  2 -> 2 [label = \"0.3\", tailport = \"ne\", headport = \"nw\"]\n  3 -> 3 [label = \"0.2\", tailport = \"e\", headport = \"se\"]\n\n  # Transicions entre estats\n  1 -> 2 [label = \"0.5\"]\n  2 -> 3 [label = \"0.7\"]\n  3 -> 1 [label = \"0.8\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-e8a9fe026079dd80be2f" style="width:100%;height:180px;" class="grViz html-widget"></div>
+<script type="application/json" data-for="htmlwidget-e8a9fe026079dd80be2f">{"x":{"diagram":"\ndigraph MarkovP3 {\n  graph [layout = neato, overlap = false]\n  node [shape = circle, fixedsize = true, width = 0.5, fontsize = 12]\n  edge [fontsize = 11]\n\n  # Posicions dels nodes en un triangle\n  1 [pos = \"0,0!\"]\n  2 [pos = \"2,1.5!\"]\n  3 [pos = \"4,0!\"]\n\n  # Bucles (transicions a un mateix)\n  1 -> 1 [label = \"0.5\", tailport = \"w\", headport = \"nw\"]\n  2 -> 2 [label = \"0.3\", tailport = \"ne\", headport = \"nw\"]\n  3 -> 3 [label = \"0.2\", tailport = \"e\", headport = \"se\"]\n\n  # Transicions entre estats\n  1 -> 2 [label = \"0.5\"]\n  2 -> 3 [label = \"0.7\"]\n  3 -> 1 [label = \"0.8\"]\n}\n","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
 <p>La cadena de Markov es ergòdica ja que es aperiòdica al ser tots els <span class="math inline">\(p_{ii}&gt;0\)</span> i es irreductible per que tots els nodes estan comunicats entre si.</p>
 </div>
 </div>
@@ -737,11 +737,11 @@ P(S_n=k\mid S_{i_0}=a_0,S_{i_1}=a_1,\dots, S_{i_m}=a_m)=P(S_n=k\mid S_{i_m}=a_m)
 <hr />
 <p>Considerem una representació d’un passeig aleatori simple en el pla cartesià amb el parell de coordenades <span class="math inline">\((n,Sn), \quad n \in \mathbb{N}\)</span></p>
 <div class="{lema}">
-<p>Sigui <span class="math inline">\(N_n(a,b)\)</span> el nombre de camins que porten de la posició <span class="math inline">\((0,a)\)</span> ala posició <span class="math inline">\((n,b)\)</span>. Aleshores</p>
+<p>Sigui <span class="math inline">\(N_n(a,b)\)</span> el nombre de camins que porten de la posició <span class="math inline">\((0,a)\)</span> a la posició <span class="math inline">\((n,b)\)</span>. Aleshores</p>
 <p><span class="math display">\[
 N_n(a,b)= \binom{n} {\frac{n+b-a}{2}}
 \]</span>
-Per altra banda si <span class="math inline">\(P(S_0=0)=1\)</span> , qualsevol dels camins anteriors té probabilitat $p^{(n+b-a)/2} (1-p)^{(n-b+a)/2}</p>
+Per altra banda si <span class="math inline">\(P(S_0=0)=1\)</span> , qualsevol dels camins anteriors té probabilitat <span class="math inline">\(p^{(n+b-a)/2} (1-p)^{(n-b+a)/2}\)</span></p>
 </div>
 <div class="{theorem}">
 <p><strong>Principi de reflexió</strong>
@@ -753,24 +753,24 @@ Siguin <span class="math inline">\(a,b&gt;0\)</span> i <span class="math inline"
 \tau=\min{k\ge 0:, S_k=0}
 \]</span></p>
 <p>el primer instant en què el camí arriba al nivell (0).</p>
-<p>Construïm ara un nou camí reflectint respecte del nivell (0) la part del camí anterior a (). És a dir, definim</p>
+<p>Construïm ara un nou camí reflectint respecte del nivell (0) la part del camí anterior a <span class="math inline">\((\tau)\)</span>. És a dir, definim</p>
 <p><span class="math display">\[
 S_k^{*}=\{-S_k,\quad  0\le k\le \tau,S_k,  k&gt;\tau.\}
 \]</span></p>
 <p>Com que el primer tram del camí ha estat reflectit, el punt inicial passa de ser <span class="math inline">\((0,a)\)</span> a <span class="math inline">\((0,-a)\)</span> mentre que el punt final continua essent<span class="math inline">\((n,b)\)</span> ja que la reflexió només afecta el tram anterior al primer contacte amb el nivell <span class="math inline">\(0\)</span>.</p>
-<p>Aquesta transformació és una bijecció. En efecte, si tornem a reflectir el primer tram del nou camí fins al seu primer contacte amb el nivell <span class="math inline">\(0\)</span>, recuperem exactament el camí original. Per tant, existeix una correspondència un a un entre els camins que van de <span class="math inline">\((0,a)\)</span> a <span class="math inline">\((n,b)\)</span> i visiten el nivell <span class="math inline">\(0\)</span>, iels camins que van de <span class="math inline">\((0,-a)\)</span> a <span class="math inline">\((n,b)\)</span>.</p>
+<p>Aquesta transformació és una bijecció. En efecte, si tornem a reflectir el primer tram del nou camí fins al seu primer contacte amb el nivell <span class="math inline">\(0\)</span>, recuperem exactament el camí original. Per tant, existeix una correspondència un a un entre els camins que van de <span class="math inline">\((0,a)\)</span> a <span class="math inline">\((n,b)\)</span> i visiten el nivell <span class="math inline">\(0\)</span>, i els camins que van de <span class="math inline">\((0,-a)\)</span> a <span class="math inline">\((n,b)\)</span>.</p>
 <p>En conseqüència, ambdós conjunts tenen el mateix nombre d’elements.</p>
 <p>Aquesta propietat és coneguda com el principi de reflexió i constitueix una eina fonamental en l’estudi dels passeigs aleatoris, ja que permet comptar camins amb restriccions transformant-los en un problema equivalent sense restriccions.</p>
 <div class="theorem">
 <p><span id="thm:unlabeled-div-120" class="theorem"><strong>Theorem 5.1  </strong></span><strong>Recompte de camins que no creuen el 0</strong>
-Si <span class="math inline">\(b&gt;0\)</span> el nombre de camins que porten de <span class="math inline">\(80,0\)</span> a (n,b) sense tornar a tocar l’eix d’abscisses es <span class="math inline">\((b/n)N_n(0,b)\)</span></p>
+Si <span class="math inline">\(b&gt;0\)</span> el nombre de camins que porten de <span class="math inline">\(()\)</span> a (n,b) sense tornar a tocar l’eix d’abscisses es <span class="math inline">\((b/n)N_n(0,b)\)</span></p>
 </div>
 <hr />
 <div class="Example">
-<p><em>El problema de les paperetes (Ballot Problem)</em></p>
-<p>En una votació hi ha dos candidats, <span class="math inline">\(A\)</span> i <span class="math inline">\(B\)</span>. Suposem que el candidat <span class="math inline">\(A\)</span> rep <span class="math inline">\(\alpha\)</span> vots i el candidat <span class="math inline">\(B\)</span> rep <span class="math inline">\(\beta\)</span> vots, amb$ &gt;.$ Suposant que les paperetes es compten en un ordre completament aleatori, es vol determinar la probabilitat que durant tot l’escrutini el candidat <span class="math inline">\(A\)</span> vagi sempre per davant del candidat <span class="math inline">\(B\)</span>.</p>
+<p><strong>El problema de les paperetes (Ballot Problem)</strong></p>
+<p>En una votació hi ha dos candidats, <span class="math inline">\(A\)</span> i <span class="math inline">\(B\)</span>. Suposem que el candidat <span class="math inline">\(A\)</span> rep <span class="math inline">\(\alpha\)</span> vots i el candidat <span class="math inline">\(B\)</span> rep <span class="math inline">\(\beta\)</span> vots, amb <span class="math inline">\(\alpha&gt;\beta\)</span> Suposant que les paperetes es compten en un ordre completament aleatori, es vol determinar la probabilitat que durant tot l’escrutini el candidat <span class="math inline">\(A\)</span> vagi sempre per davant del candidat <span class="math inline">\(B\)</span>.</p>
 <p>Aquest és un problema històricament molt conegut, anomenat en anglès <em>Ballot Problem</em>, resolt per Joseph Louis Bertrand l’any 1887. Constitueix una aplicació clàssica del principi de reflexió en els passeigs aleatoris.
-Sigui <span class="math inline">\(n=\alpha+\beta\)</span> el nombre total de vots. Per a <span class="math inline">\(j=0,1,\ldots,n\)</span>, definim <span class="math inline">\(S_j=\)</span> nombre de vots d’avantatge del candidat A sobre B després d’haver comptat els primers <span class="math inline">\(j\)</span> vots. Cada vot per al candidat <span class="math inline">\(A\)</span> representa un increment de <span class="math inline">\(+1\)</span>, mentre que cada vot per al candidat <span class="math inline">\(B\)</span> representa un increment de <span class="math inline">\(-1\)</span>. En conseqüència, <span class="math inline">\(S_0=0,\qquad S_n=\alpha-\beta\)</span>.
+Sigui <span class="math inline">\(n=\alpha+\beta\)</span> el nombre total de vots. Per a <span class="math inline">\(j=0,1,\ldots,n\)</span>, definim <span class="math inline">\(S_j\)</span> com l’avanttatge de vots del candidat <span class="math inline">\(A\)</span> sobre <span class="math inline">\(B\)</span> després d’haver comptat els primers <span class="math inline">\(j\)</span> vots. Cada vot per al candidat <span class="math inline">\(A\)</span> representa un increment de <span class="math inline">\(+1\)</span>, mentre que cada vot per al candidat <span class="math inline">\(B\)</span> representa un increment de <span class="math inline">\(-1\)</span>. En conseqüència, <span class="math inline">\(S_0=0,\qquad S_n=\alpha-\beta\)</span>.
 Si representem l’escrutini al pla mitjançant els punts <span class="math inline">\((j,S_j),\quad j=0,1,\ldots,n,\)</span> cada possible ordre de recompte correspon a un camí d’un passeig aleatori que uneix els punts <span class="math inline">\((0,0) \quad \text{i} \quad(n,\alpha-\beta)\)</span> El nombre total d’escrutinis possibles és <span class="math inline">\(N_n(0,\alpha-\beta)\)</span> i tots són equiprobables.</p>
 <p>Per altra banda, els escrutinis en què el candidat <span class="math inline">\(A\)</span> es manté sempre estrictament per davant del candidat <span class="math inline">\(B\)</span>, és a dir,<span class="math inline">\(S_j&gt;0,\qquad j=1,\ldots,n,\)</span> corresponen, segons el teorema anterior a <span class="math inline">\(\frac{\alpha-\beta}{n}\, N_n(0,\alpha-\beta)\)</span> camins. Per tant, la probabilitat que el candidat <span class="math inline">\(A\)</span> vagi sempre per davant durant tot l’escrutini és <span class="math inline">\(P(A\text{ sempre va per davant}) = \frac{\alpha-\beta}{\alpha+\beta}\)</span>.</p>
 </div>
@@ -795,13 +795,13 @@ La prova és la següent. Per a <span class="math inline">\(n \in \mathbb{N}_{+}
 Però <span class="math inline">\(Pr(T = 2n|S2n = 0)\)</span> és la probabilitat d’anar de la posició <span class="math inline">\((0, 0)\)</span> inicial a la posició <span class="math inline">\((2n − 1, 1)\)</span> (la immediatament anterior a la <span class="math inline">\((2n, 0)\)</span> sense haver tocat l’eix d’abscisses. Pel problema del recompte de vots sabem que aquesta
 probabilitat és <span class="math inline">\(1/(2n − 1)\)</span>, i el resultat queda provat.</p>
 <div class="theorem">
-<p><span id="thm:unlabeled-div-122" class="theorem"><strong>Theorem 5.3  </strong></span>*Primer retorn després de n etapes.</p>
+<p><span id="thm:unlabeled-div-122" class="theorem"><strong>Theorem 5.3  </strong></span><strong>Primer retorn després de n etapes.</strong></p>
 <p>Suposem <span class="math inline">\(P(S_0=0)=1\)</span>, aleshores</p>
 <p><span class="math display">\[
-P(S_1·S_2···S_n \neq 0, S_n=k)=\dfrac{|k|}{n} P(S_n=k, k \in \mathbb{Z})
+P(S_1 S_2 \cdots S_n \neq 0,\ S_n=k)=\dfrac{|k|}{n}\, P(S_n=k), \qquad k \in \mathbb{Z}
 \]</span></p>
 </div>
-<p>Sumposem k&gt;0. Pel teorema del recompte de camins que no creuen el zeor, el nombre de camins que van de <span class="math inline">\((0,0)\)</span> a <span class="math inline">\((n,k\)</span> és <span class="math inline">\((k/n)N_n(0,k)\)</span>. Cadascun té probabilitat <span class="math inline">\(p^{(n+k)/2} (1-p)^{(n-k)/2}\)</span>. Aleshores la probabilitat demanada és:</p>
+<p>Suposem <span class="math inline">\(k&gt;0\)</span>. Pel teorema del recompte de camins que no creuen el zero, el nombre de camins que van de <span class="math inline">\((0,0)\)</span> a <span class="math inline">\((n,k\)</span> és <span class="math inline">\((k/n)N_n(0,k)\)</span>. Cadascun té probabilitat <span class="math inline">\(p^{(n+k)/2} (1-p)^{(n-k)/2}\)</span>. Aleshores la probabilitat demanada és:</p>
 <p><span class="math display">\[
 \dfrac{k}{n} N_n(0,k)p^{(n+k)/2} (1-p)^{(n-k)/2}
 \]</span>
@@ -812,7 +812,7 @@ P(S_n=k)=N_n(0,k)p^{(n+k)/2} (1-p)^{(n-k)/2}
 <p><strong>La posició màxima</strong></p>
 <p>Considerem de nou el passeig aleatori simple simètric. A la posició màxima a la que arriba el procés en els primers n passos la denotarem per <span class="math inline">\(M_n=max\{S_0,S_1,\dots,S_n\}\)</span>, que pren valors en el conjunt <span class="math inline">\(\{0,1,\dots,n \}\)</span>. La distribució de <span class="math inline">\(M_n\)</span> es pot obtenir a partir del principi de reflexió.</p>
 <div class="theorem">
-<p><span id="thm:unlabeled-div-123" class="theorem"><strong>Theorem 5.4  </strong></span><em>(Màxim)</em>. Suposem <span class="math inline">\(P(S_0=0)=1\)</span> i <span class="math inline">\(p=1/2\)</span>. La funció de probabilitat del màxim <span class="math inline">\(M_n\)</span> és per a <span class="math inline">\(m\geq 1\)</span></p>
+<p><span id="thm:unlabeled-div-123" class="theorem"><strong>Theorem 5.4  </strong></span><strong>(Màxim)</strong>. Suposem <span class="math inline">\(P(S_0=0)=1\)</span> i <span class="math inline">\(p=1/2\)</span>. La funció de probabilitat del màxim <span class="math inline">\(M_n\)</span> és per a <span class="math inline">\(m\geq 1\)</span></p>
 <p><span class="math display" id="eq:posmax">\[
 P(M_n=M)=
 \begin{cases}
@@ -821,26 +821,26 @@ P(M_n=M)=
 \]</span>
 Per a <span class="math inline">\(M=0, P(M_n=0)=P(S_n \leq 0)\)</span></p>
 </div>
-<p>Cal observar que per a qualsevol n, la funció de probabilitat d <span class="math inline">\(M_n\)</span> és decreixent. en particular el valor més probable per al màxim (i per tant la moda de la distribució ) és 0.</p>
-<p><strong>L’última visita a l’origen</strong></p>
+<p>Cal observar que per a qualsevol n, la funció de probabilitat de <span class="math inline">\(M_n\)</span> és decreixent. en particular el valor més probable per al màxim (i per tant la moda de la distribució) és 0.</p>
+<p><strong>La última visita a l’origen</strong></p>
 <p>Considerem de nou el passeig aleatori simple simètric. Ens ocupem ara de l’última visita a 0 durant els primers <span class="math inline">\(2n\)</span> passos:
 <span class="math display">\[
 L_{2n}=max\{j \in \{0,2,\dots,2n\}: S_j=0\} \quad n \in \mathbb{N}
 \]</span>
-Observeu que, donat que les visites a 0 només pot passar en instants parells, <span class="math inline">\(L_{2n}\)</span> preu els valors del conjunt <span class="math inline">\(\{0,2,\dots,2n\}\)</span>. Aquesta variable aleatòria té una distribució coneguda com a <em>distribució arcsinus discreta</em></p>
+Observeu que, donat que les visites a 0 només pot passar en instants parells, <span class="math inline">\(L_{2n}\)</span> pren els valors del conjunt <span class="math inline">\(\{0,2,\dots,2n\}\)</span>. Aquesta variable aleatòria té una distribució coneguda com a <em>distribució arcsinus discreta</em></p>
 <div class="theorem">
-<p><span id="thm:unlabeled-div-124" class="theorem"><strong>Theorem 5.5  </strong></span><em>Llei de l’arcsinus per l’última visita a l’origen</em>. suposem <span class="math inline">\(P(S_0=0)=1\)</span> i <span class="math inline">\(p=1/2\)</span>. Aleshores, per <span class="math inline">\(k \in \{0,1,\dots,n \}\)</span></p>
+<p><span id="thm:unlabeled-div-124" class="theorem"><strong>Theorem 5.5  </strong></span><strong>Llei de l’arcsinus per l’última visita a l’origen</strong>. suposem <span class="math inline">\(P(S_0=0)=1\)</span> i <span class="math inline">\(p=1/2\)</span>. Aleshores, per <span class="math inline">\(k \in \{0,1,\dots,n \}\)</span></p>
 <p><span class="math display" id="eq:arcsinus">\[
 P(L_{2n}=2k)=P(S_{2k}=0)P(S_{2n-2k}=0)=\binom{2k}{k}\binom{2n-2k}{n-k}\dfrac{1}{2^{2n}} \tag{5.12}
 \]</span>
-a més a més, la seva fucnió de distribució <span class="math inline">\(P(L_{2n}\leq 2k)\)</span> s’aproxima bé per <span class="math inline">\((2/\pi)arcsin \sqrt{k/n}\)</span></p>
+a més a més, la seva funció de distribució <span class="math inline">\(P(L_{2n}\leq 2k)\)</span> s’aproxima bé per <span class="math inline">\((2/\pi)arcsin \sqrt{k/n}\)</span></p>
 <p>La funció de probabilitat de <span class="math inline">\(L_{2n}\)</span> és simètrica respecte a <span class="math inline">\(n\)</span> i té la forma:</p>
 <p><span class="math display">\[
 P(L_{2n} =2k)=P(L_{2n}=2n-2k),
 \]</span>
 <span class="math inline">\(P(L_{2n}=2j)&gt;P(L_{2n}=2k)\)</span> si i nòmés si <span class="math inline">\(j&lt;k\)</span> i <span class="math inline">\(2k\leq n\)</span></p>
 </div>
-<p>En particular, <span class="math inline">\(0\)</span> i <span class="math inline">\(2n\)</span> són els valors més probables. La distribució arcinus és bastant sorprenent. Com que estem llançant una moneda a l’aire per determinar els passos del caminant, és fàcil pensar que el passeig aleatori ha de ser positiu la meitat del temps i negatiu l’altra meitat, i que ha de tornar a 0 freqüentment. Però, en realitat, la llei arcsinus implica que amb probabilitat 1/2, no hi hauràretorn a 0 durant la segona meitat del passeig, des de <span class="math inline">\(n+1\)</span> fins a <span class="math inline">\(2n\)</span>, independentment del valor que tingui <span class="math inline">\(n\)</span>, i si no és estrany que el passeig se mantingui en valors positius( o negatius) durant tot el temps d’1 a 2n.</p>
+<p>En particular, <span class="math inline">\(0\)</span> i <span class="math inline">\(2n\)</span> són els valors més probables. La distribució arcinus és bastant sorprenent. Com que estem llançant una moneda a l’aire per determinar els passos del caminant, és fàcil pensar que el passeig aleatori ha de ser positiu la meitat del temps i negatiu l’altra meitat, i que ha de tornar a 0 freqüentment. Però, en realitat, la llei arcsinus implica que amb probabilitat 1/2, no hi haurà retorn a 0 durant la segona meitat del passeig, des de <span class="math inline">\(n+1\)</span> fins a <span class="math inline">\(2n\)</span>, independentment del valor que tingui <span class="math inline">\(n\)</span>, i si no és estrany que el passeig se mantingui en valors positius( o negatius) durant tot el temps d’1 a 2n.</p>
 <p>Nota: La funció <span class="math inline">\(F(x)=(2/\pi)arcsin \sqrt(x), x \in [0,1]\)</span>, és la funció de distribució associada a la densitat
 <span class="math display">\[
 f(x)\dfrac {1}{\pi \sqrt{x(1-x)}}
@@ -848,23 +848,118 @@ f(x)\dfrac {1}{\pi \sqrt{x(1-x)}}
 La distribució de probabilitat amb aquesta densitat rep el nom de distribució arcinus contínua. Observeu que un cas particular d’aquesta distribució Beta amb paràmetres <span class="math inline">\(a=b=1/2\)</span></p>
 <p>Cal observar que la funció de probabilitat <span class="math inline">\(L_{2n}\)</span>( amb distribució arcsinus discreta) té una forma similar a la de la funció de densitat de la distribució arcsinus contínua.</p>
 <p><strong>Probabilitat de visitar una posició donada</strong></p>
-<p>Considerem un caminant que es mou segons un passeig aleatori simple <span class="math inline">\(\{S_n: n \geq 0\}\)</span> amb probabilitats <span class="math inline">\(p\)</span> i <span class="math inline">\(q=1-p\)</span> de moviment a dreta i esquerra respectivament. Suposem que <span class="math inline">\(P(S=0)=1\)</span>. Ens preguntem aquí per la probabilitat que el caminant torni alguna vegada a l’origen, el seu punt de partida. També ens interessa saber amb quina probabilitat visitarà alguna vegada una posició fixada r</p>
-<div class="theorem">
-<p><span id="thm:unlabeled-div-125" class="theorem"><strong>Theorem 5.6  </strong></span></p>
-<ul>
-<li><p>La probabilitat que el caminant torni alguna vegada a l’origen és <span class="math inline">\(1-|p-q|\)</span>.</p></li>
-<li><p>El cas del passeig aleatori simple simètric <span class="math inline">\((p=2=1/2)\)</span>. En aquest cas el temps fins al primer retorn és una variable aleatòria no negativa amb esperança infinita</p></li>
-<li><p>Sigui <span class="math inline">\(r&gt;0\)</span>. La probabilitat que el caminant visiti alguna vegada la posició r és <span class="math inline">\((min\{ 1,p/q\})^r\)</span></p></li>
-<li><p>En el cas del passeig aleatori simple simètric <span class="math inline">\((p=q=1/2)\)</span> és segur que es visitarà la posició r&gt;0. També ho és si <span class="math inline">\(p&gt;q\)</span>.</p></li>
-</ul>
-</div>
+<p>Considerem un caminant que es mou segons un passeig aleatori simple <span class="math inline">\(\{S_n: n \geq 0\}\)</span> amb probabilitats <span class="math inline">\(p\)</span> i <span class="math inline">\(q=1-p\)</span> de moviment a dreta i esquerra respectivament. Suposem que <span class="math inline">\(P(S_0=0)=1\)</span>. Ens preguntem aquí per la probabilitat que el caminant torni alguna vegada a l’origen, el seu punt de partida. També ens interessa saber amb quina probabilitat visitarà alguna vegada una posició fixada r</p>
+<p>:::{.theorem}[]</p>
+<p>1 La probabilitat que el caminant torni alguna vegada a l’origen és <span class="math inline">\(1-|p-q|\)</span>.</p>
+<p>2 El cas del passeig aleatori simple simètric <span class="math inline">\((p=q=1/2)\)</span>. En aquest cas el temps fins al primer retorn és una variable aleatòria no negativa amb esperança infinita</p>
+<p>3 Sigui <span class="math inline">\(r&gt;0\)</span>. La probabilitat que el caminant visiti alguna vegada la posició r és <span class="math inline">\((min\{ 1,p/q\})^r\)</span></p>
+<p>4 En el cas del passeig aleatori simple simètric <span class="math inline">\((p=q=1/2)\)</span> és segur que es visitarà la posició r&gt;0. També ho és si <span class="math inline">\(p&gt;q\)</span>.</p>
+<p>:::</p>
+<p><strong>Demostració</strong></p>
+<ol style="list-style-type: decimal">
+<li>Probabilitat de retorn a l’origen</li>
+</ol>
+<p>Després del primer pas, el caminant es troba a <span class="math inline">\(1\)</span> amb probabilitat <span class="math inline">\(p\)</span> i a <span class="math inline">\(-1\)</span> amb probabilitat <span class="math inline">\(q\)</span>.</p>
+<p>Sabem que, per a un passeig aleatori amb deriva cap a la dreta, la probabilitat d’arribar a una posició situada <span class="math inline">\(a\)</span> unitats a l’esquerra és <span class="math inline">\((q/p)^a\)</span>, si <span class="math inline">\(p&gt;q\)</span>. Si <span class="math inline">\(p\leq q\)</span>, aquesta probabilitat és 1. Per simetria, obtenim:</p>
+<p><span class="math display">\[
+P_1(T_0&lt;\infty)=\min\left\{1,\frac qp\right\}
+\]</span></p>
+<p><span class="math display">\[
+P_{-1}(T_0&lt;\infty)=\min\left\{1,\frac pq\right\}
+\]</span></p>
+<p>Per la propietat de Markov,
+<span class="math display">\[
+\begin{aligned}
+P(T_0&lt;\infty)
+&amp;=pP_1(T_0&lt;\infty)+qP_{-1}(T_0&lt;\infty)\\
+&amp;=p\min\left\{1,\frac qp\right\}
++q\min\left\{1,\frac pq\right\}\\
+&amp;=2\min\{p,q\}\\&amp;=1-|p-q|.
+\end{aligned}
+\]</span></p>
+<p>Per tant,
+<span class="math display">\[
+\boxed{P(T_0&lt;\infty)=1-|p-q|}.
+\]</span></p>
+<ol start="2" style="list-style-type: decimal">
+<li>Esperança infinita del temps de retorn en el cas simètric
+Suposem <span class="math inline">\(p=q=1/2\)</span>. En aquest cas, el passeig és recurrent i, per tant,
+<span class="math display">\[
+P(T_0&lt;\infty)=1.
+\]</span></li>
+</ol>
+<p>Ara bé, la probabilitat que el caminant sigui a l’origen en el temps <span class="math inline">\(2n\)</span> és
+<span class="math display">\[
+P(S_{2n}=0)=\binom{2n}{n}\frac{1}{2^{2n}}.
+\]</span></p>
+<p>Pel que fa al coeficient binomial central, sabem que
+<span class="math display">\[
+\binom{2n}{n}\frac{1}{4^n}
+\sim \frac{1}{\sqrt{\pi n}}
+\longrightarrow 0.
+\]</span></p>
+<p>Així, <span class="math inline">\(P(S_{2n}=0)\to 0\)</span>.</p>
+<p>Si el temps de primer retorn tingués esperança finita, el teorema de renovació implicaria que la probabilitat de trobar-se a l’origen convergiria a una constant estrictament positiva, igual a <span class="math inline">\(1/E(T_0)\)</span>. Això contradiu el resultat anterior.</p>
+<p>En conseqüència,
+<span class="math display">\[
+\boxed{E(T_0)=\infty}.
+\]</span></p>
+<ol start="3" style="list-style-type: decimal">
+<li>Probabilitat de visitar una posició <span class="math inline">\(r&gt;0\)</span>
+Definim
+<span class="math display">\[
+h_i=P_i(T_r&lt;\infty),\qquad i\leq r.
+\]</span></li>
+</ol>
+<p>Per la propietat de Markov, per a <span class="math inline">\(i&lt;r\)</span>,
+<span class="math display">\[
+h_i=ph_{i+1}+qh_{i-1},
+\]</span></p>
+<p>amb condició <span class="math inline">\(h_r=1\)</span>.</p>
+<p>La solució de l’equació en diferències és
+<span class="math display">\[
+h_i=A+B\left(\frac qp\right)^i,
+\qquad p\neq q.
+\]</span></p>
+<p>Imposant que <span class="math inline">\(h_i\to 0\)</span> quan <span class="math inline">\(i\to-\infty\)</span>, si <span class="math inline">\(p&lt;q\)</span>, obtenim
+<span class="math display">\[
+h_i=\left(\frac pq\right)^{r-i}.
+\]</span></p>
+<p>En particular, per <span class="math inline">\(i=0\)</span>,
+<span class="math display">\[
+P_0(T_r&lt;\infty)=\left(\frac pq\right)^r.
+\]</span></p>
+<p>Si <span class="math inline">\(p\geq q\)</span>, el caminant té deriva cap a la dreta o no té deriva, i la probabilitat d’arribar a <span class="math inline">\(r\)</span> és 1.</p>
+<p>Per tant,
+<span class="math display">\[
+\boxed{
+P_0(T_r&lt;\infty)
+=\left(\min\left\{1,\frac pq\right\}\right)^r
+}.
+\]</span></p>
+<ol start="4" style="list-style-type: decimal">
+<li>Cas simètric i deriva cap a la dreta
+Si <span class="math inline">\(p=q=1/2\)</span>, aleshores
+<span class="math display">\[
+P_0(T_r&lt;\infty)=1^r=1.
+\]</span></li>
+</ol>
+<p>Si <span class="math inline">\(p&gt;q\)</span>, també tenim
+<span class="math display">\[
+\min\left\{1,\frac pq\right\}=1,
+\]</span></p>
+<p>i, per tant,
+<span class="math display">\[
+P_0(T_r&lt;\infty)=1.
+\]</span></p>
+<p>Així, en el cas simètric i en el cas de deriva cap a la dreta, el caminant visitarà qualsevol posició <span class="math inline">\(r&gt;0\)</span> amb probabilitat 1</p>
 </div>
 <div id="processos-de-poisson." class="section level2 hasAnchor" number="5.3">
 <h2><span class="header-section-number">5.3</span> Processos de Poisson.<a href="principals-tipus-de-processos-estocàstics..html#processos-de-poisson." class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Considerem una successió d’ocurrències d’un determinat esdeveniment al llarg del temps. Sigui <span class="math inline">\(X_1\)</span> el temps d’espera necesari per a que el esdeveniment passi per primera vegada, <span class="math inline">\(X_2\)</span> el temps d’espera entre la primera i la segona ocurrència, i en general <span class="math inline">\(X_i\)</span> el temps entre les ocurrències <span class="math inline">\(i-1\)</span> i <span class="math inline">\(i\)</span>. El model formal que descriu aquest fenòmen es una successió de variables aleatòries definides sobre un determinat espai de probabilitat.</p>
-<p>Un altra característica d’interés lligada al fenomen anterior es el nombre d’esdeveniments que han ocorregut en un determinat interval de temps <span class="math inline">\(]t_1,t_2]\)</span> . Per exemple, per a <span class="math inline">\(t_1=0\)</span> i <span class="math inline">\(t2=t\)</span> definim la variable <span class="math inline">\(N_t=N_t=\)</span>{nombre d’esdeveniments ocorreguts fins al temps <span class="math inline">\(t\)</span>}. Aquest procés <span class="math inline">\(N_t; t\geq0\)</span> en temps continu te espai d’estats discret {<span class="math inline">\(S=\{0,1,2,\dots \}\)</span> i verifica que <span class="math inline">\(N(0)=0\)</span> i que no es decreixent en el temps, <span class="math inline">\(N_s\leq N_t\)</span>, si <span class="math inline">\(s&lt;t\)</span>. Aquest tipus de processos s’anomenen <strong>processos comptadors(count process)</strong></p>
+<p>Un altra característica d’interés lligada al fenomen anterior és el nombre d’esdeveniments que han ocorregut en un determinat interval de temps <span class="math inline">\(]t_1,t_2]\)</span> . Per exemple, per a <span class="math inline">\(t_1=0\)</span> i <span class="math inline">\(t2=t\)</span> definim la variable <span class="math inline">\(N_t=\)</span>{nombre d’esdeveniments ocorreguts fins al temps <span class="math inline">\(t\)</span>}. Aquest procés <span class="math inline">\(N_t; t\geq0\)</span> en temps continu te espai d’estats discret {<span class="math inline">\(S=\{0,1,2,\dots \}\)</span> i verifica que <span class="math inline">\(N(0)=0\)</span> i que no es decreixent en el temps, <span class="math inline">\(N_s\leq N_t\)</span>, si <span class="math inline">\(s&lt;t\)</span>. Aquest tipus de processos s’anomenen <strong>processos comptadors(count process)</strong></p>
 <div class="definition">
-<p><span id="def:unlabeled-div-126" class="definition"><strong>Definició 5.18  </strong></span>Un procés comptador es un <strong>procés de Poisson amb intensitat <span class="math inline">\(\lambda\)</span></strong> que compleix les segúents propietats</p>
+<p><span id="def:unlabeled-div-125" class="definition"><strong>Definició 5.18  </strong></span>Un procés comptador es un <strong>procés de Poisson amb intensitat <span class="math inline">\(\lambda\)</span></strong> que compleix les segúents propietats</p>
 <p>1.No poden ocórrer dues esdeveniments alhora</p>
 <p>2.En cada interval finit de temps el nombre d’esdeveniments observables es finit</p>
 <p>3.Els temps d’espera són independents i idènticament distribuïts segons una distribució <span class="math inline">\(Exp(\lambda)\)</span></p>
@@ -874,8 +969,8 @@ La distribució de probabilitat amb aquesta densitat rep el nom de distribució 
 0=S_0&lt;S_1&lt;S_2&lt;\dots, sup_n S_n=\infty
 \]</span>
 En la següent figura es mostra gràficament la relació entre les variables <span class="math inline">\(S_n,X_i\)</span> i <span class="math inline">\(N_t\)</span> que caracteritzan el procés de Poisson</p>
-<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-11"></span>
-<img src="images/unnamed-chunk-11-1.png" alt="Representació gràfica de les funcions relacionades amb un procés de Poisson" width="60%" />
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:varpoisson"></span>
+<img src="images/varpoisson-1.png" alt="Representació gràfica de les funcions relacionades amb un procés de Poisson" width="60%" />
 <p class="caption">
 Figura 5.2: Representació gràfica de les funcions relacionades amb un procés de Poisson
 </p>
@@ -907,10 +1002,10 @@ P(N_t=n)= e^{\lambda t} \dfrac {(\lambda t)^n}{n!}
   \]</span>
 que es la distribució de Poisson. Així <span class="math inline">\(N_t \sim Po(\lambda t)\)</span>, que justifica como es diu el procés. A més el resultat ens permet identificar el paràmetre <span class="math inline">\(\lambda\)</span> perque si recordem <span class="math inline">\(E[N_t]=\lambda t\)</span> , es dedueix que <span class="math inline">\(\lambda\)</span> és el nombre de esdeveniments que ocorren per unitat de temps.</p>
 <hr />
-<p>:::{.exemple}</p>
+<div class="exemple">
 <p>En l’exemple @ref(exm: #ppuntual) es mostrava la realització d’un procés de Poisson on es volia avaluar el nombre de pacients que arribaven en un determinat temps a un servei d’urgències amb <span class="math inline">\(\lambda=3\)</span> per hora.</p>
-<p>:::</p>
-<p>*<strong>Increments Independents i Estacionaris</strong></p>
+</div>
+<p><strong>Increments Independents i Estacionaris</strong></p>
 <p>La successió de temps acumulats <span class="math inline">\(S_n\)</span> s’obté com a suma de variables exponencials IID i presenta increments independents i estacionaris.</p>
 <p>Atesa la relació entre <span class="math inline">\(N_t\)</span> i <span class="math inline">\(S_n\)</span>, és natural pensar que el procés de Poisson comparteix aquesta propietat. Tanmateix, la justificació no és immediata: en un interval <span class="math inline">\((t, t+s]\)</span>, el primer temps d’espera pot haver-se iniciat abans de <span class="math inline">\(t\)</span>, quedant-ne només una part (<span class="math inline">\(Y_{N_t+1}\)</span>) dins de l’interval.</p>
 <ol style="list-style-type: decimal">
@@ -987,7 +1082,7 @@ Per tant, <span class="math inline">\(N_{t_1} \mid N_t = n \sim \text{Binomial}(
 aments petits de longitud <span class="math inline">\(\Delta\)</span> que es produeixen en intervals de temps petit de longitud <span class="math inline">\(\tau\)</span>, En el límit, quan tant la longitud dels desplaçaments com la durada dels intervals de temps tendeixen a zero, s’obté un procés estocàstic les realitzacions del qual són funcions contínues del temps.</p>
 <p>El matemàtic Norbert Wiener estipulo las següents assumpcions para un procés aleatori estacionari W(.,.) amb increments independents en 1923</p>
 <div class="definition">
-<p><span id="def:unlabeled-div-127" class="definition"><strong>Definició 5.19  </strong></span><strong>Moviment Brownià</strong></p>
+<p><span id="def:unlabeled-div-126" class="definition"><strong>Definició 5.19  </strong></span><strong>Moviment Brownià</strong></p>
 <p>Un procés estocàstic W(t) s’anomena moviment Brownià si</p>
 <ol style="list-style-type: decimal">
 <li><em>Independència:</em> <span class="math inline">\(W(t+\Delta t)- W(t)\)</span> es independent de ${ W() } t</li>
@@ -1012,7 +1107,7 @@ W(t+\Delta t)-W(t)\sim \mathcal{N}\left(\mu\,\Delta t,\sigma^2\Delta t\right).
 \sigma^2 T.
 \]</span></p>
 <div class="definition">
-<p><span id="def:unlabeled-div-128" class="definition"><strong>Definició 5.20  </strong></span>Un moviment Bronwnià es estàndard si.</p>
+<p><span id="def:unlabeled-div-127" class="definition"><strong>Definició 5.20  </strong></span>Un moviment Bronwnià es estàndard si.</p>
 <p><span class="math inline">\(W(0)=0\)</span></p>
 <p><span class="math inline">\(E[W(t)]=0 ; \mu=0\)</span></p>
 <p><span class="math inline">\(E[W^2(t)]=t ; \sigma^2=1\)</span></p>

@@ -1061,6 +1061,7 @@ $$
 \Pr(S_n = k) = \binom{n}{\frac{n+k}{2}} p^{\frac{n+k}{2}} (1-p)^{\frac{n-k}{2}}, \quad k \in \{-n, -n+2, \dots, n-2, n\}.  (\#eq:prwalk)
 $$
  i per tant $E[S_n]=n(2p-1)$  i la variància és $Var(S_n)=4p(1-p)$
+
 :::
 
 **Demostració**
@@ -1148,12 +1149,12 @@ Considerem una representació d'un passeig aleatori simple en el pla cartesià a
 
 :::{lema}
 
-Sigui $N_n(a,b)$ el nombre de camins que porten de la posició $(0,a)$ ala posició $(n,b)$. Aleshores
+Sigui $N_n(a,b)$ el nombre de camins que porten de la posició $(0,a)$ a la posició $(n,b)$. Aleshores
 
 $$
 N_n(a,b)= \binom{n} {\frac{n+b-a}{2}}
 $$
-Per altra banda si $P(S_0=0)=1$ , qualsevol dels camins anteriors té probabilitat $p^{(n+b-a)/2} (1-p)^{(n-b+a)/2}
+Per altra banda si $P(S_0=0)=1$ , qualsevol dels camins anteriors té probabilitat $p^{(n+b-a)/2} (1-p)^{(n-b+a)/2}$
 :::
 
 
@@ -1174,7 +1175,7 @@ $$
 
 el primer instant en què el camí arriba al nivell (0).
 
-Construïm ara un nou camí reflectint respecte del nivell (0) la part del camí anterior a (\tau). És a dir, definim
+Construïm ara un nou camí reflectint respecte del nivell (0) la part del camí anterior a $(\tau)$. És a dir, definim
 
 $$
 S_k^{*}=\{-S_k,\quad  0\le k\le \tau,S_k,  k>\tau.\}
@@ -1182,7 +1183,7 @@ $$
 
 Com que el primer tram del camí ha estat reflectit, el punt inicial passa de ser $(0,a)$ a $(0,-a)$ mentre que el punt final continua essent$(n,b)$ ja que la reflexió només afecta el tram anterior al primer contacte amb el nivell $0$.
 
-Aquesta transformació és una bijecció. En efecte, si tornem a reflectir el primer tram del nou camí fins al seu primer contacte amb el nivell $0$, recuperem exactament el camí original.  Per tant, existeix una correspondència un a un entre els camins que van de $(0,a)$ a $(n,b)$ i visiten el nivell $0$, iels camins que van de $(0,-a)$ a $(n,b)$.
+Aquesta transformació és una bijecció. En efecte, si tornem a reflectir el primer tram del nou camí fins al seu primer contacte amb el nivell $0$, recuperem exactament el camí original.  Per tant, existeix una correspondència un a un entre els camins que van de $(0,a)$ a $(n,b)$ i visiten el nivell $0$, i els camins que van de $(0,-a)$ a $(n,b)$.
 
 En conseqüència, ambdós conjunts tenen el mateix nombre d'elements.
 
@@ -1190,18 +1191,19 @@ Aquesta propietat és coneguda com el principi de reflexió i constitueix una ei
 
 :::{.theorem }
 **Recompte de camins que no creuen el 0**
-Si $b>0$ el nombre de camins que porten de $80,0$ a (n,b) sense tornar a tocar l'eix d'abscisses es $(b/n)N_n(0,b)$
+Si $b>0$ el nombre de camins que porten de $()$ a (n,b) sense tornar a tocar l'eix d'abscisses es $(b/n)N_n(0,b)$
 :::
 
 ---
 
 :::{.Example} 
- *El problema de les paperetes (Ballot Problem)*
+
+**El problema de les paperetes (Ballot Problem)**
  
- En una votació hi ha dos candidats, $A$ i $B$. Suposem que el candidat $A$ rep $\alpha$ vots i el candidat $B$ rep $\beta$ vots, amb$ \alpha>\beta.$ Suposant que les paperetes es compten en un ordre completament aleatori, es vol determinar la probabilitat que durant tot l'escrutini el candidat $A$ vagi sempre per davant del candidat $B$. 
+ En una votació hi ha dos candidats, $A$ i $B$. Suposem que el candidat $A$ rep $\alpha$ vots i el candidat $B$ rep $\beta$ vots, amb $\alpha>\beta$ Suposant que les paperetes es compten en un ordre completament aleatori, es vol determinar la probabilitat que durant tot l'escrutini el candidat $A$ vagi sempre per davant del candidat $B$. 
  
  Aquest és un problema històricament molt conegut, anomenat en anglès *Ballot Problem*, resolt per Joseph Louis Bertrand l'any 1887. Constitueix una aplicació clàssica del principi de reflexió en els passeigs aleatoris.
- Sigui $n=\alpha+\beta$ el nombre total de vots. Per a $j=0,1,\ldots,n$, definim $S_j=$ nombre de vots d'avantatge del candidat A  sobre B després d'haver comptat els primers $j$ vots. Cada vot per al candidat $A$ representa un increment de $+1$, mentre que cada vot per al candidat $B$ representa un increment de $-1$. En conseqüència, $S_0=0,\qquad S_n=\alpha-\beta$.
+ Sigui $n=\alpha+\beta$ el nombre total de vots. Per a $j=0,1,\ldots,n$, definim $S_j$ com l'avanttatge  de vots del candidat $A$  sobre $B$ després d'haver comptat els primers $j$ vots. Cada vot per al candidat $A$ representa un increment de $+1$, mentre que cada vot per al candidat $B$ representa un increment de $-1$. En conseqüència, $S_0=0,\qquad S_n=\alpha-\beta$.
  Si representem l'escrutini al pla mitjançant els punts $(j,S_j),\quad j=0,1,\ldots,n,$ cada possible ordre de recompte correspon a un camí d'un passeig aleatori que uneix els punts $(0,0) \quad \text{i} \quad(n,\alpha-\beta)$ El nombre total d'escrutinis possibles és $N_n(0,\alpha-\beta)$ i tots són equiprobables.
  
  Per altra banda, els escrutinis en què el candidat $A$ es manté sempre estrictament per davant del candidat $B$, és a dir,$S_j>0,\qquad j=1,\ldots,n,$ corresponen, segons el teorema anterior  a $\frac{\alpha-\beta}{n}\, N_n(0,\alpha-\beta)$ camins. Per tant, la probabilitat que el candidat $A$ vagi sempre per davant durant tot l'escrutini és $P(A\text{ sempre va per davant}) = \frac{\alpha-\beta}{\alpha+\beta}$.
@@ -1239,16 +1241,20 @@ probabilitat és $1/(2n − 1)$, i el resultat queda provat.
 
 
 :::{.theorem}
-*Primer retorn després de n etapes.
+
+**Primer retorn després de n etapes.**
 
 Suposem $P(S_0=0)=1$, aleshores
 
 $$
-P(S_1·S_2···S_n \neq 0, S_n=k)=\dfrac{|k|}{n} P(S_n=k, k \in \mathbb{Z})
+P(S_1 S_2 \cdots S_n \neq 0,\ S_n=k)=\dfrac{|k|}{n}\, P(S_n=k), \qquad k \in \mathbb{Z}
 $$
+
+
+
 :::
 
-Sumposem k>0. Pel teorema del recompte de camins que no creuen el zeor, el nombre de camins que van de $(0,0)$ a $(n,k$ és $(k/n)N_n(0,k)$. Cadascun té probabilitat $p^{(n+k)/2} (1-p)^{(n-k)/2}$. Aleshores la probabilitat demanada és:
+Suposem $k>0$. Pel teorema del recompte de camins que no creuen el zero, el nombre de camins que van de $(0,0)$ a $(n,k$ és $(k/n)N_n(0,k)$. Cadascun té probabilitat $p^{(n+k)/2} (1-p)^{(n-k)/2}$. Aleshores la probabilitat demanada és:
 
 $$
 \dfrac{k}{n} N_n(0,k)p^{(n+k)/2} (1-p)^{(n-k)/2} 
@@ -1263,7 +1269,7 @@ $$
 Considerem de nou el passeig aleatori simple simètric. A la posició màxima a la que arriba el procés en els primers n passos la denotarem per $M_n=max\{S_0,S_1,\dots,S_n\}$, que pren valors en el conjunt $\{0,1,\dots,n \}$. La distribució de $M_n$ es pot obtenir a partir del principi de reflexió.
 
 :::{.theorem}
-*(Màxim)*. Suposem  $P(S_0=0)=1$ i $p=1/2$. La funció de probabilitat del màxim $M_n$ és per a $m\geq 1$
+**(Màxim)**. Suposem  $P(S_0=0)=1$ i $p=1/2$. La funció de probabilitat del màxim $M_n$ és per a $m\geq 1$
 
 $$
 P(M_n=M)=
@@ -1274,25 +1280,25 @@ $$
 Per a $M=0, P(M_n=0)=P(S_n \leq 0)$
 :::
 
-Cal observar que per a qualsevol n, la funció de probabilitat d $M_n$ és decreixent. en particular el valor més probable per al màxim (i per tant la moda de la distribució ) és 0.
+Cal observar que per a qualsevol n, la funció de probabilitat de $M_n$ és decreixent. en particular el valor més probable per al màxim (i per tant la moda de la distribució) és 0.
 
 
 
-**L'última visita a l'origen**
+**La última visita a l'origen**
 
 Considerem de nou el passeig aleatori simple simètric. Ens ocupem ara de l'última visita a 0 durant els primers $2n$ passos:
 $$
 L_{2n}=max\{j \in \{0,2,\dots,2n\}: S_j=0\} \quad n \in \mathbb{N}
 $$
-Observeu que, donat que les visites a 0 només pot passar en instants parells, $L_{2n}$ preu els valors del conjunt $\{0,2,\dots,2n\}$. Aquesta variable aleatòria té una distribució coneguda com a *distribució arcsinus discreta* 
+Observeu que, donat que les visites a 0 només pot passar en instants parells, $L_{2n}$ pren els valors del conjunt $\{0,2,\dots,2n\}$. Aquesta variable aleatòria té una distribució coneguda com a *distribució arcsinus discreta* 
 
 :::{.theorem}
-*Llei de l'arcsinus per l'última visita a l'origen*. suposem $P(S_0=0)=1$ i $p=1/2$. Aleshores, per $k \in \{0,1,\dots,n \}$
+**Llei de l'arcsinus per l'última visita a l'origen**. suposem $P(S_0=0)=1$ i $p=1/2$. Aleshores, per $k \in \{0,1,\dots,n \}$
 
 $$
 P(L_{2n}=2k)=P(S_{2k}=0)P(S_{2n-2k}=0)=\binom{2k}{k}\binom{2n-2k}{n-k}\dfrac{1}{2^{2n}} (\#eq:arcsinus) 
 $$ 
-a més a més, la seva fucnió de distribució $P(L_{2n}\leq 2k)$ s'aproxima bé per $(2/\pi)arcsin \sqrt{k/n}$
+a més a més, la seva funció de distribució $P(L_{2n}\leq 2k)$ s'aproxima bé per $(2/\pi)arcsin \sqrt{k/n}$
 
 La funció de probabilitat de $L_{2n}$ és simètrica respecte a $n$ i té la forma:
 
@@ -1302,7 +1308,7 @@ $$
 $P(L_{2n}=2j)>P(L_{2n}=2k)$ si i nòmés si $j<k$ i $2k\leq n$
 :::
 
-En particular, $0$ i $2n$ són els valors més probables. La distribució arcinus és bastant sorprenent. Com que estem llançant una moneda a l'aire per determinar els passos del caminant, és fàcil pensar que el passeig aleatori ha de ser positiu la meitat del temps i negatiu l'altra meitat, i que ha de tornar a 0 freqüentment. Però, en realitat, la llei arcsinus implica que amb probabilitat 1/2, no hi hauràretorn a 0 durant la segona meitat del passeig, des de $n+1$ fins a $2n$, independentment del valor que tingui $n$, i si no és estrany que el passeig se mantingui en valors positius( o negatius) durant tot el temps d'1 a 2n.
+En particular, $0$ i $2n$ són els valors més probables. La distribució arcinus és bastant sorprenent. Com que estem llançant una moneda a l'aire per determinar els passos del caminant, és fàcil pensar que el passeig aleatori ha de ser positiu la meitat del temps i negatiu l'altra meitat, i que ha de tornar a 0 freqüentment. Però, en realitat, la llei arcsinus implica que amb probabilitat 1/2, no hi haurà retorn a 0 durant la segona meitat del passeig, des de $n+1$ fins a $2n$, independentment del valor que tingui $n$, i si no és estrany que el passeig se mantingui en valors positius( o negatius) durant tot el temps d'1 a 2n.
 
 Nota: La funció $F(x)=(2/\pi)arcsin \sqrt(x), x \in [0,1]$, és la funció de distribució associada a la densitat
 $$
@@ -1316,29 +1322,151 @@ Cal observar que la funció de probabilitat $L_{2n}$( amb distribució arcsinus 
 
 **Probabilitat de visitar una posició donada**
 
-Considerem un caminant que es mou segons un passeig aleatori simple  $\{S_n: n \geq 0\}$ amb probabilitats $p$ i $q=1-p$ de moviment a dreta i esquerra respectivament. Suposem que $P(S=0)=1$. Ens preguntem aquí per la probabilitat que el caminant torni alguna vegada a l'origen, el seu punt de partida. També ens interessa saber amb quina probabilitat visitarà alguna vegada una posició fixada r
+Considerem un caminant que es mou segons un passeig aleatori simple  $\{S_n: n \geq 0\}$ amb probabilitats $p$ i $q=1-p$ de moviment a dreta i esquerra respectivament. Suposem que $P(S_0=0)=1$. Ens preguntem aquí per la probabilitat que el caminant torni alguna vegada a l'origen, el seu punt de partida. També ens interessa saber amb quina probabilitat visitarà alguna vegada una posició fixada r
 
-:::{.theorem}
+:::{.theorem}[]
 
-* La probabilitat que el caminant torni alguna vegada a l'origen és $1-|p-q|$.
 
-* El cas del passeig aleatori simple simètric $(p=2=1/2)$. En  aquest cas el temps fins al primer retorn és una variable aleatòria no negativa amb esperança infinita
+1 La probabilitat que el caminant torni alguna vegada a l'origen és $1-|p-q|$.
 
-* Sigui $r>0$. La probabilitat que el caminant visiti alguna vegada la posició r és  $(min\{ 1,p/q\})^r$
+2 El cas del passeig aleatori simple simètric $(p=q=1/2)$. En  aquest cas el temps fins al primer retorn és una variable aleatòria no negativa amb esperança infinita
 
-* En el cas del passeig aleatori simple simètric $(p=q=1/2)$ és segur que es visitarà la posició r>0. També ho és si $p>q$.
+3 Sigui $r>0$. La probabilitat que el caminant visiti alguna vegada la posició r és  $(min\{ 1,p/q\})^r$
+
+4 En el cas del passeig aleatori simple simètric $(p=q=1/2)$ és segur que es visitarà la posició r>0. També ho és si $p>q$.
 
 
 
 
 :::
 
+**Demostració**
+
+1. Probabilitat de retorn a l'origen
+
+Després del primer pas, el caminant es troba a $1$ amb probabilitat $p$ i a $-1$ amb probabilitat $q$.
+
+Sabem que, per a un passeig aleatori amb deriva cap a la dreta, la probabilitat d'arribar a una posició situada $a$ unitats a l'esquerra és $(q/p)^a$, si $p>q$. Si $p\leq q$, aquesta probabilitat és 1. Per simetria, obtenim:
+
+
+
+
+
+$$
+P_1(T_0<\infty)=\min\left\{1,\frac qp\right\}
+$$
+
+
+$$
+P_{-1}(T_0<\infty)=\min\left\{1,\frac pq\right\}
+$$
+
+Per la propietat de Markov,
+$$
+\begin{aligned}
+P(T_0<\infty)
+&=pP_1(T_0<\infty)+qP_{-1}(T_0<\infty)\\
+&=p\min\left\{1,\frac qp\right\}
++q\min\left\{1,\frac pq\right\}\\
+&=2\min\{p,q\}\\&=1-|p-q|.
+\end{aligned}
+$$
+
+Per tant,
+$$
+\boxed{P(T_0<\infty)=1-|p-q|}.
+$$
+
+2. Esperança infinita del temps de retorn en el cas simètric
+Suposem $p=q=1/2$. En aquest cas, el passeig és recurrent i, per tant,
+$$
+P(T_0<\infty)=1.
+$$
+
+Ara bé, la probabilitat que el caminant sigui a l'origen en el temps $2n$ és
+$$
+P(S_{2n}=0)=\binom{2n}{n}\frac{1}{2^{2n}}.
+$$
+
+Pel que fa al coeficient binomial central, sabem que
+$$
+\binom{2n}{n}\frac{1}{4^n}
+\sim \frac{1}{\sqrt{\pi n}}
+\longrightarrow 0.
+$$
+
+Així, $P(S_{2n}=0)\to 0$.
+
+Si el temps de primer retorn tingués esperança finita, el teorema de renovació implicaria que la probabilitat de trobar-se a l'origen convergiria a una constant estrictament positiva, igual a $1/E(T_0)$. Això contradiu el resultat anterior.
+
+En conseqüència,
+$$
+\boxed{E(T_0)=\infty}.
+$$
+
+3. Probabilitat de visitar una posició $r>0$
+Definim
+$$
+h_i=P_i(T_r<\infty),\qquad i\leq r.
+$$
+
+Per la propietat de Markov, per a $i<r$,
+$$
+h_i=ph_{i+1}+qh_{i-1},
+$$
+
+amb condició $h_r=1$.
+
+La solució de l'equació en diferències és
+$$
+h_i=A+B\left(\frac qp\right)^i,
+\qquad p\neq q.
+$$
+
+Imposant que $h_i\to 0$ quan $i\to-\infty$, si $p<q$, obtenim
+$$
+h_i=\left(\frac pq\right)^{r-i}.
+$$
+
+En particular, per $i=0$,
+$$
+P_0(T_r<\infty)=\left(\frac pq\right)^r.
+$$
+
+Si $p\geq q$, el caminant té deriva cap a la dreta o no té deriva, i la probabilitat d'arribar a $r$ és 1.
+
+Per tant,
+$$
+\boxed{
+P_0(T_r<\infty)
+=\left(\min\left\{1,\frac pq\right\}\right)^r
+}.
+$$
+
+4. Cas simètric i deriva cap a la dreta
+Si $p=q=1/2$, aleshores
+$$
+P_0(T_r<\infty)=1^r=1.
+$$
+
+Si $p>q$, també tenim
+$$
+\min\left\{1,\frac pq\right\}=1,
+$$
+
+i, per tant,
+$$
+P_0(T_r<\infty)=1.
+$$
+
+Així, en el cas simètric i en el cas de deriva cap a la dreta, el caminant visitarà qualsevol posició $r>0$ amb probabilitat 1
+
 
 ## Processos de Poisson.
  
 Considerem una successió d'ocurrències d'un determinat esdeveniment al llarg del temps. Sigui $X_1$ el temps d'espera necesari per a que el esdeveniment passi per primera vegada, $X_2$ el temps d'espera entre la primera i la segona ocurrència, i en general $X_i$ el temps entre les ocurrències $i-1$ i $i$. El model formal que descriu aquest fenòmen es una successió de variables aleatòries definides sobre un determinat espai de probabilitat.
 
-Un altra característica d'interés lligada al fenomen anterior es el nombre d'esdeveniments que han ocorregut en un determinat interval de temps $]t_1,t_2]$ . Per exemple, per a $t_1=0$ i $t2=t$ definim la variable $N_t=N_t=${nombre d'esdeveniments ocorreguts fins al temps $t$}. Aquest procés $N_t; t\geq0$ en temps continu te espai d'estats discret {$S=\{0,1,2,\dots \}$  i verifica que $N(0)=0$ i que no es decreixent en el temps, $N_s\leq N_t$, si $s<t$. Aquest tipus de processos s'anomenen **processos comptadors(count process)**
+Un altra característica d'interés lligada al fenomen anterior és el nombre d'esdeveniments que han ocorregut en un determinat interval de temps $]t_1,t_2]$ . Per exemple, per a $t_1=0$ i $t2=t$ definim la variable $N_t=${nombre d'esdeveniments ocorreguts fins al temps $t$}. Aquest procés $N_t; t\geq0$ en temps continu te espai d'estats discret {$S=\{0,1,2,\dots \}$  i verifica que $N(0)=0$ i que no es decreixent en el temps, $N_s\leq N_t$, si $s<t$. Aquest tipus de processos s'anomenen **processos comptadors(count process)**
 
 :::{.definition}
 Un procés comptador es un **procés de Poisson amb intensitat $\lambda$** que compleix les segúents propietats
@@ -1357,8 +1485,9 @@ $$
 $$
 En la següent figura es mostra gràficament la relació entre les variables  $S_n,X_i$ i $N_t$ que caracteritzan el procés de Poisson 
 
-```{r , echo=FALSE, message=FALSE, warning=FALSE, fig.align='center', fig.cap="Representació gràfica de les funcions relacionades amb un procés de Poisson",out.width="60%"}
-source("Rcode/varppoisson.R")
+
+```{r varpoisson, echo=FALSE, message=FALSE, warning=FALSE, fig.align='center', fig.cap="Representació gràfica de les funcions relacionades amb un procés de Poisson",out.width="60%"}
+source("Rcode/varpoisson.R")
 ```
  
  La distribució de $S_n$ al ser suma d'exponencials independents i idènticament distribuïdes amb el mateix paràmetre $\lambda$  ve donat per la distribució d'Erlang $G(n,1/\lambda)$ cuya densitat és:
@@ -1394,14 +1523,14 @@ source("Rcode/varppoisson.R")
  
  ---
  
- :::{.exemple}
+:::{.exemple}
  
  En l'exemple  \@ref(exm: #ppuntual) es mostrava la realització d'un procés de Poisson on es volia avaluar el nombre de pacients que arribaven en un determinat temps a un servei d'urgències amb $\lambda=3$  per hora. 
  
  
- :::
+:::
  
- ***Increments Independents i Estacionaris**
+**Increments Independents i Estacionaris**
 
 
 La successió de temps acumulats $S_n$ s'obté com a suma de variables exponencials IID i presenta increments independents i estacionaris.
@@ -1503,6 +1632,9 @@ simular_poisson <- function(lambda, t) {
 }
 
 ```
+
+
+
 
 
 ## Moviment Brownià.
