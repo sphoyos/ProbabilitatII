@@ -1093,6 +1093,7 @@ La caminata aleatòria simple satisfà les propietats de
 $$
 P(S_n=k\mid S_{i_0}=a_0,S_{i_1}=a_1,\dots, S_{i_m}=a_m)=P(S_n=k\mid S_{i_m}=a_m)
 $$
+
 ---
 
 :::{.example}
@@ -1147,7 +1148,7 @@ grid()
 
 Considerem una representació d'un passeig aleatori simple en el pla cartesià amb el parell de coordenades $(n,Sn), \quad n \in \mathbb{N}$
 
-:::{lema}
+:::{.lemma}
 
 Sigui $N_n(a,b)$ el nombre de camins que porten de la posició $(0,a)$ a la posició $(n,b)$. Aleshores
 
@@ -1160,7 +1161,7 @@ Per altra banda si $P(S_0=0)=1$ , qualsevol dels camins anteriors té probabilit
 
 
 
-:::{theorem}
+:::{.theorem}
 **Principi de reflexió**
 Siguin $a,b>0$ i $N_n^0(a,b)$ el nombre de camins que porten de $(0,a)$ a $(n,b)$  de manera que passen per 0, es a dir visiten algun punt de la forma (k,0). Aleshores $N_n^0(a,b)=N_n(-a,b)$
 :::
@@ -1196,7 +1197,7 @@ Si $b>0$ el nombre de camins que porten de $()$ a (n,b) sense tornar a tocar l'e
 
 ---
 
-:::{.Example} 
+:::{.example} 
 
 **El problema de les paperetes (Ballot Problem)**
  
@@ -1212,6 +1213,7 @@ Si $b>0$ el nombre de camins que porten de $()$ a (n,b) sense tornar a tocar l'e
 :::
 
 ---
+
 
 **La distribució del primer retorn a l'origen**
 
@@ -1324,7 +1326,7 @@ Cal observar que la funció de probabilitat $L_{2n}$( amb distribució arcsinus 
 
 Considerem un caminant que es mou segons un passeig aleatori simple  $\{S_n: n \geq 0\}$ amb probabilitats $p$ i $q=1-p$ de moviment a dreta i esquerra respectivament. Suposem que $P(S_0=0)=1$. Ens preguntem aquí per la probabilitat que el caminant torni alguna vegada a l'origen, el seu punt de partida. També ens interessa saber amb quina probabilitat visitarà alguna vegada una posició fixada r
 
-:::{.theorem}[]
+:::{.theorem}
 
 
 1 La probabilitat que el caminant torni alguna vegada a l'origen és $1-|p-q|$.
@@ -1335,10 +1337,8 @@ Considerem un caminant que es mou segons un passeig aleatori simple  $\{S_n: n \
 
 4 En el cas del passeig aleatori simple simètric $(p=q=1/2)$ és segur que es visitarà la posició r>0. També ho és si $p>q$.
 
-
-
-
 :::
+
 
 **Demostració**
 
@@ -1521,14 +1521,14 @@ source("Rcode/varpoisson.R")
   $$
  que es la distribució de Poisson. Així $N_t \sim Po(\lambda t)$, que justifica como es diu el procés.  A més el resultat ens permet identificar el paràmetre $\lambda$ perque si recordem $E[N_t]=\lambda t$ , es dedueix que $\lambda$ és el nombre de esdeveniments que ocorren per unitat de temps.
  
- ---
+---
  
-:::{.exemple}
- 
- En l'exemple  \@ref(exm: #ppuntual) es mostrava la realització d'un procés de Poisson on es volia avaluar el nombre de pacients que arribaven en un determinat temps a un servei d'urgències amb $\lambda=3$  per hora. 
- 
- 
+:::{.example}
+En l'exemple  \@ref(exm:#ppuntual) es mostrava la realització d'un procés de Poisson on es volia avaluar el nombre de pacients que arribaven en un determinat temps a un servei d'urgències amb $\lambda=3$  per hora. 
 :::
+
+---
+ 
  
 **Increments Independents i Estacionaris**
 
