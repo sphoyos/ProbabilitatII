@@ -117,7 +117,7 @@ El procés  $X_n$ que determina el temps que farà cadascun dels 30 dies de vaca
 
 Aquestes probabilitats condicionals on independents del dia que les mesurem. 
 
-```{r  graf-clima , echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Exemple de cadena de Markov del clima al poble",out.width="100%"}
+```{r  graf-clima, echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Exemple de cadena de Markov del clima al poble",out.width="100%"}
 source("Rcode/Markov1.r")
 ```
 A continuació es mostren les probabilitats en forma de matriu de transició. 
