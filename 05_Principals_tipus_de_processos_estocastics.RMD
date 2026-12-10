@@ -107,7 +107,7 @@ Una matriu quadrada amb tots els elements no negatius i tals que la suma dels el
 
 Imaginem que ens anem de vacances al poble i suposem  que el clima del poble pot estar en un d'aquets tres estats possibles Sol(S), Nuvolat(N) ó Pluja(P)
 
-El procés  $X_n$ que determina el temps que farà cadascun dels 30 dies de vacances seria un procés de Markov donat que el clima de demà no  més depén del que hagi fet avui.  En la figura \@ref(fig:graf-clima) es mostra la representació gráfica del procés on cada nus es un posible estat i les fletxes marquen les probabilitats de transició entre estats:
+El procés  $X_n$ que determina el temps que farà cadascun dels 30 dies de vacances seria un procés de Markov donat que el clima de demà no  més depén del que hagi fet avui.  En la figura seguent es mostra la representació gráfica del procés on cada nus es un posible estat i les fletxes marquen les probabilitats de transició entre estats:
 
 * Si  avui fa sol la probabliitat de que demà faci sol és el 60%, de que estigui nuvolat el 30% i de que plogui el 10%. 
 
@@ -117,7 +117,7 @@ El procés  $X_n$ que determina el temps que farà cadascun dels 30 dies de vaca
 
 Aquestes probabilitats condicionals on independents del dia que les mesurem. 
 
-```{r , echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Exemple de cadena de Markov del clima al poble",out.width="100%"}
+```{r  graf-clima , echo=FALSE, message=FALSE, warning=FALSE, fig.cap="Exemple de cadena de Markov del clima al poble",out.width="100%"}
 source("Rcode/Markov1.r")
 ```
 A continuació es mostren les probabilitats en forma de matriu de transició. 
@@ -1543,6 +1543,54 @@ Atesa la relació entre $N_t$ i $S_n$, és natural pensar que el procés de Pois
 D'aquesta manera, l'increment $N_{t+s} - N_t = m$ es determina com la suma:
 $$Y_{N_t+1} + \sum_{k=2}^{m} X_{N_t+k}$$
 
+```{r sucesos, echo=FALSE, fig.width=8, fig.height=2.5, dpi=200, fig.align='center', out.width='700%'}
+llave <- function(x1, x2, y, h, lwd = 1.3, col = "black") {
+  xm <- (x1 + x2) / 2
+  w  <- x2 - x1
+  r  <- min(w * 0.12, 0.12)
+  q  <- seq(0, pi / 2, length.out = 20)
+  xl <- c(x1 + r - r * cos(q), xm - r + r * sin(q))
+  yl <- c(y + h/2 * sin(q),    y + h/2 + h/2 * (1 - cos(q)))
+  xr <- rev(2 * xm - xl)
+  yr <- rev(yl)
+  lines(c(xl, xr), c(yl, yr), lwd = lwd, col = col)
+}
+
+par(mar = c(1, 1, 1, 1), family = "serif")
+plot(NA, xlim = c(0, 10.2), ylim = c(-1.1, 2.35), axes = FALSE, xlab = "", ylab = "")
+
+arrows(0, 0, 10, 0, length = 0.12, lwd = 2.5, angle = 20)
+text(10.15, 0, "t", font = 2, cex = 1.5)
+
+p <- c(Nt = 1.6, t = 2.9, N1 = 3.5, N2 = 4.5, Nm1 = 6.9, Nm = 8.5, ts = 9.4)
+for (x in p[c("Nt", "N1", "N2", "Nm1", "Nm")]) segments(x, -0.12, x, 0.12, lwd = 1.3)
+
+azul <- "#1F5FA8"
+text(p["t"],  0.02, "(", col = "#C0392B", cex = 1.8)
+text(p["ts"], 0.02, "]", col = azul, cex = 1.8, font = 2)
+text(p["t"],  -0.45, "t",   col = azul, cex = 1.2)
+text(p["ts"], -0.45, "t+s", col = azul, cex = 1.2)
+
+yl <- -0.9
+text(0.35, yl, "successos", font = 3, cex = 1.2)
+text(p["Nt"],  yl, expression(N[t]),           cex = 1.15)
+text(p["N1"],  yl, expression(N[t] + 1),       cex = 1.15)
+text(p["N2"],  yl, expression(N[t] + 2),       cex = 1.15)
+text(p["Nm1"], yl, expression(N[t] + (m - 1)), cex = 1.15)
+text(p["Nm"],  yl, expression(N[t] + m),       cex = 1.15)
+
+llave(p["Nt"], p["N1"], 1.45, 0.35)
+text((p["Nt"] + p["N1"]) / 2, 2.1, expression(X[N[t] + 1]), cex = 1.3)
+llave(p["t"], p["N1"], 0.45, 0.3)
+text((p["t"] + p["N1"]) / 2, 1.05, expression(Y[N[t] + 1]), cex = 1.2)
+llave(p["N1"], p["N2"], 0.45, 0.3)
+text((p["N1"] + p["N2"]) / 2, 1.05, expression(X[N[t] + 2]), cex = 1.2)
+llave(p["Nm1"], p["Nm"], 0.45, 0.3)
+text((p["Nm1"] + p["Nm"]) / 2, 1.05, expression(X[N[t] + m]), cex = 1.2)
+
+points(seq(5.0, 6.6, length.out = 14), rep(0.6, 14), pch = 16, cex = 0.45)
+```
+
 A la pràctica, equival a traslladar l'origen de temps a $t$:
 $$P(N_{t+s} - N_t = m) = P(N_s = m) = \frac{e^{-\lambda s} (\lambda s)^m}{m!}$$
 
@@ -1590,7 +1638,7 @@ El procés de Poisson permet modelar la suma d'esdeveniments que succeeixen al l
 
 *Distribució condicional de les arribades:*
 
-Si observem un procés en l'interval $(0, t]$ i sabem que s'han après $n$ esdeveniments ($N_t = n$), la probabilitat que $k$ d'ells hagin tingut lloc en un subinterval $(0, t_1]$ és:
+Si observem un procés en l'interval $(0, t]$ i sabem que s'han observat $n$ esdeveniments ($N_t = n$), la probabilitat que $k$ d'ells hagin tingut lloc en un subinterval $(0, t_1]$ és:
 
 $$
 \begin{align*}
@@ -1634,6 +1682,32 @@ simular_poisson <- function(lambda, t) {
 ```
 
 
+
+```{r proces-arribades, echo=FALSE, fig.cap="Trajectòria simulada d'un procés de Poisson"}
+set.seed(123)
+lambda <- 2
+t <- 5
+sim <- simular_poisson(lambda, t)
+S <- sim$temps_arribada
+n <- sim$n_events
+
+# Funció escala N(t): val k entre l'arribada k i la k+1
+plot(c(0, S, t), c(0:n, n), type = "s", lwd = 2, col = "steelblue",
+     xlim = c(0, t), ylim = c(0, max(n, lambda * t)),
+     xlab = "Temps t", ylab = "N(t)",
+     main = bquote("Procés de Poisson amb" ~ lambda == .(lambda)))
+
+if (n > 0) {
+  points(S, 1:n, pch = 19, col = "steelblue")                        # valor en S_k (continuïtat per la dreta)
+  points(S, 0:(n - 1), pch = 21, bg = "white", col = "steelblue")    # valor just abans de S_k
+}
+rug(S, col = "firebrick", lwd = 2)                  # temps d'arribada sobre l'eix
+abline(a = 0, b = lambda, lty = 2, col = "grey40")  # E[N(t)] = lambda * t
+
+legend("topleft",
+       legend = c("N(t)", expression(E * "[" * N(t) * "]" == lambda * t), "Temps d'arribada"),
+       col = c("steelblue", "grey40", "firebrick"), lty = c(1, 2, 1), lwd = 2, bty = "n")
+```
 
 
 
@@ -1722,7 +1796,7 @@ increments és zero.
 La figura següent mostra una possible realització d'un moviment brownià durant
 les 24 hores d'un dia.
 
-```{r brownian-river, echo=FALSE, message=FALSE, warning=FALSE,fig.width=8, fig.height=5}
+```{r brownian-river, echo=FALSE, message=FALSE, warning=FALSE,fig.width=8, fig.height=5,fig.cap="Figura simulada de una realització d'un moviment brownià"}
 
 set.seed(1234)
 

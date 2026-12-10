@@ -3,3 +3,4 @@
 .RData
 .Ruserdata
 _bookdown_files/
+-e "*.Rhistory\n.Rhistory\nimages/" 
