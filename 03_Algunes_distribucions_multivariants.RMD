@@ -582,7 +582,7 @@ Podem generalitzar la distribució de densitat normal bivariada al cas multivari
 
 
 $$
-f(x_1,...,x_n=\dfrac {|\Sigma|^{-\frac{1}{2}}}{(2\pi)^\frac{1}{2}} e^{ -\frac{1}{2} (\mathbf{x} - \boldsymbol{\mu})' \Sigma^{-1} (\mathbf{x} - \boldsymbol{\mu})} , \quad  (x_1,...,,xn) \in   \mathbb{R}^n  (\#eq:fxybinormmulti)
+f(x_1,...,x_n=\dfrac {|\Sigma|^{-\frac{1}{2}}}{(2\pi)^\frac{^n}{2}} e^{ -\frac{1}{2} (\mathbf{x} - \boldsymbol{\mu})' \Sigma^{-1} (\mathbf{x} - \boldsymbol{\mu})} , \quad  (x_1,...,,xn) \in   \mathbb{R}^n  (\#eq:fxybinormmulti)
 $$
 
 :::
@@ -1011,7 +1011,7 @@ E[M]=n\boldsymbol{\Sigma}
 $$
 i si $\sigma_{ij}$ es l'element $ij-èsim$ de $\boldsymbol{\Sigma}$ i el  $ij-èsim$ element de $\mathbf{S}$ es $s_{ij}$ llavors
 $$
-Var(m_{ij})=n(\sigma_{ij}^2+\sigma_{ii}\sigma_{ij})
+Var(m_{ij})=n(\sigma_{ij}^2+\sigma_{ii}\sigma_{jj})
 $$
 La demostració surt directament de la definició de la varaible 
 :::

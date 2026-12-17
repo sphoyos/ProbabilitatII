@@ -1714,18 +1714,17 @@ legend("topleft",
 ## Moviment Brownià.
 
 
-La caminada aleatòria (*random walk*)  presentada en un apartat anterior era la suma de desplaçaments independents a dreta i a esquerra, de forma que només estaven permesos salts de un sentit a un altre en cada interval de temps. Imaginem ara despla
-aments petits de longitud $\Delta$ que es produeixen en intervals de temps petit de longitud $\tau$,  En el límit, quan tant la longitud dels desplaçaments com la durada dels intervals de temps tendeixen a zero, s'obté un procés estocàstic les realitzacions del qual són funcions contínues del temps.
+La caminada aleatòria (*random walk*)  presentada en un apartat anterior era la suma de desplaçaments independents a dreta i a esquerra, de forma que només estaven permesos salts de un sentit a un altre en cada interval de temps. Imaginem ara desplaçaments petits de longitud $\Delta$ que es produeixen en intervals de temps petit de longitud $\tau$,  En el límit, quan tant la longitud dels desplaçaments com la durada dels intervals de temps tendeixen a zero, s'obté un procés estocàstic les realitzacions del qual són funcions contínues del temps.
 
 
-El matemàtic Norbert Wiener estipulo las següents assumpcions para un procés aleatori estacionari W(.,.) amb increments independents en 1923
+El matemàtic Norbert Wiener va vestipular las següents assumpcions para un procés aleatori estacionari W(.,.) amb increments independents en 1923
 
 :::{.definition}
 **Moviment Brownià**
 
 Un procés estocàstic W(t) s'anomena moviment Brownià si 
 
-1. *Independència:* $W(t+\Delta t)- W(t)$ es independent de $\{ W(\tau) \} \quad  \forall \tau \leq t
+1. *Independència:* $W(t+\Delta t)- W(t)$ es independent de $\{ W(\tau)\} \quad  \forall \tau \leq t$
 2. *Estacionarietat:* La distribució de $W(t+\Delta t)-W(t)$ no depen de t
 3. *Continuïtat:* $lim_{\Delta t \rightarrow 0} \dfrac {P(|W(t+\Delta t)- W(t)| \geq \delta)}{\Delta t}=0 \quad \forall \delta >0$
 4. Per a qualsevol $\Delta t>0$, l'increment del procés verifica
@@ -1743,7 +1742,7 @@ $$
 
 * La variància  és $Var[W(t)]=\sigma^2 t$
 
-* La funció de autocovariància és $E[(W(t)]-\mu t) (W(\tau)-\mu \tau]=\sigma^2 min(t,\tau)$ que coincideix en la autocorrelació. 
+* La funció de autocovariància és $E[(W(t)]-\mu t) (W(\tau)-\mu \tau]=\sigma^2 min(t,\tau)$ que coincideix en la autocorrelació si $\mu=0$ 
 
 * la variació total de un moviment Brownià sobre un interval finit [0,T] és $\infty$
 
@@ -1773,28 +1772,23 @@ $E[W^2(t)]=t ; \sigma^2=1$
 
 **Fluctuacions del cabal d'un riu**
 
-Suposem que volem estudiar les petites fluctuacions del cabal d'un riu al llarg
-d'un dia. Tot i que el cabal presenta una tendència general estable, les
-variacions de la pluja, el vent, l'obertura de comportes i altres factors
-ambientals provoquen petites oscil·lacions contínues i imprevisibles.
+Suposem que volem estudiar les petites fluctuacions del cabal d'un riu al llarg d'un dia. Tot i que el cabal presenta una tendència general estable, les variacions de la pluja, el vent, l'obertura de comportes i altres factors ambientals provoquen petites oscil·lacions contínues i imprevisibles.
 
-Per descriure aquestes fluctuacions, suposem que $W(t)$ és un moviment
-brownià estàndard, on $t$ representa el temps en hores des de l'inici del dia.
+Per descriure aquestes fluctuacions, suposem que $W(t)$ és un moviment brownià estàndard, on $t$ representa el temps en hores des de l'inici del dia.
+
 El procés compleix les propietats següents:
 
 - El nivell inicial és conegut: $W(0)=0$. 
+
 - Els increments del procés en intervals disjunts són independents.
-- En qualsevol interval de longitud $\Delta t$, la variació del cabal és una
-  variable aleatòria normal
+
+- En qualsevol interval de longitud $\Delta t$, la variació del cabal és una variable aleatòria normal
   $$W(t+\Delta t)-W(t)\sim N(0,\Delta t).$$
 
 Això significa que, com més llarg és l'interval de temps, més gran és la
-variabilitat esperada de les fluctuacions. No obstant això, les variacions
-positives i negatives són igualment probables, de manera que l'esperança dels
-increments és zero.
+variabilitat esperada de les fluctuacions. No obstant això, les variacions positives i negatives són igualment probables, de manera que l'esperança dels increments és zero.
 
-La figura següent mostra una possible realització d'un moviment brownià durant
-les 24 hores d'un dia.
+La figura següent mostra una possible realització d'un moviment brownià durant  les 24 hores d'un dia.
 
 ```{r brownian-river, echo=FALSE, message=FALSE, warning=FALSE,fig.width=8, fig.height=5,fig.cap="Figura simulada de una realització d'un moviment brownià"}
 
@@ -1852,13 +1846,13 @@ grid()
 ```
 
 
-En aquest exemple la trajectòria representa les fluctuacions acumulades del
-cabal respecte del valor inicial. Es pot observar que la funció és contínua,
-però extremadament irregular: presenta nombrosos canvis de direcció i no és
-derivable en cap punt. Aquest és un dels trets característics del moviment
-brownià.
+En aquest exemple la trajectòria representa les fluctuacions acumulades del cabal respecte del valor inicial. Es pot observar que la funció és contínua, però extremadament irregular: presenta nombrosos canvis de direcció i no és derivable en cap punt. Aquest és un dels trets característics del moviment brownià.
 
 
 
 :::
+ 
+ 
+ ---
+ 
  
