@@ -1506,7 +1506,7 @@ source("Rcode/varpoisson.R")
  $$
  d'on es fàcil deduir que 
  $$
- \{N_t \geq n \}=\{S_n \geq t \}
+ \{N_t \geq n \}=\{S_n \leq t \}
  $$
  i combinat l'equació anterior i \@ref(eq:disterlang) tenim
  
@@ -1517,7 +1517,7 @@ source("Rcode/varpoisson.R")
  
  
  $$
- P(N_t=n)= e^{\lambda t} \dfrac {(\lambda t)^n}{n!}
+ P(N_t=n)= e^{-\lambda t} \dfrac {(\lambda t)^n}{n!}
   $$
  que es la distribució de Poisson. Així $N_t \sim Po(\lambda t)$, que justifica como es diu el procés.  A més el resultat ens permet identificar el paràmetre $\lambda$ perque si recordem $E[N_t]=\lambda t$ , es dedueix que $\lambda$ és el nombre de esdeveniments que ocorren per unitat de temps.
  
