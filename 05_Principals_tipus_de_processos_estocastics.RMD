@@ -1524,7 +1524,7 @@ source("Rcode/varpoisson.R")
 ---
  
 :::{.example}
-En l'exemple  \@ref(exm:#ppuntual) es mostrava la realització d'un procés de Poisson on es volia avaluar el nombre de pacients que arribaven en un determinat temps a un servei d'urgències amb $\lambda=3$  per hora. 
+En l'exemple  \@ref(exm: ppuntual) es mostrava la realització d'un procés de Poisson on es volia avaluar el nombre de pacients que arribaven en un determinat temps a un servei d'urgències amb $\lambda=3$  per hora. 
 :::
 
 ---
